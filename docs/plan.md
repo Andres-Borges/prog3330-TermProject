@@ -12,10 +12,10 @@ This is the split the pack's README suggests. We should assign owners as soon as
 
 | # | Workstream | Tests | Owner |
 | --- | --- | --- | --- |
-| 1 | Import and validation | TODO | TBD |
-| 2 | Domain calculations and rules | TODO | TBD |
-| 3 | Data structures and lookup | TODO | TBD |
-| 4 | Sorting, CLI and experiment | TODO | TBD |
+| 1 | Import and validation | TODO | Andres |
+| 2 | Domain calculations and rules | TODO | Aden |
+| 3 | Data structures and lookup | TODO | Jess |
+| 4 | Sorting, CLI and experiment | TODO | Everyone |
 
 What each one owns:
 
