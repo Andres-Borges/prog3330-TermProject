@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Creator Content Performance Analyzer dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "option",
+    "evaluationTimeUtc",
+    "configuration",
+    "records"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "option": {
+      "const": "C"
+    },
+    "evaluationTimeUtc": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "configuration": {
+      "type": "object",
+      "required": [
+        "datasetVersion",
+        "seed",
+        "synthetic",
+        "windows",
+        "grouping",
+        "featureRange",
+        "sensorRanges",
+        "sensorCadenceHours",
+        "staleAfterHours",
+        "sustainedIncreaseThreshold",
+        "dailyCompletenessMinimum",
+        "positiveClass",
+        "roundingDecimalPlaces",
+        "ruleTrees",
+        "rankingModes",
+        "priorityDefinition"
+      ],
+      "properties": {
+        "datasetVersion": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "windows": {
+          "type": "object"
+        },
+        "grouping": {
+          "type": "string"
+        },
+        "featureRange": {
+          "type": "object"
+        },
+        "sensorRanges": {
+          "type": "object"
+        },
+        "sensorCadenceHours": {
+          "type": "integer"
+        },
+        "staleAfterHours": {
+          "type": "integer"
+        },
+        "sustainedIncreaseThreshold": {
+          "type": "number"
+        },
+        "dailyCompletenessMinimum": {
+          "type": "number"
+        },
+        "positiveClass": {
+          "type": "integer"
+        },
+        "roundingDecimalPlaces": {
+          "type": "integer"
+        },
+        "ruleTrees": {
+          "type": "array"
+        },
+        "rankingModes": {
+          "type": "object"
+        },
+        "priorityDefinition": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "timestampUtc",
+              "entityId",
+              "kind",
+              "metrics",
+              "tags"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9223372036854775807
+              },
+              "timestampUtc": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$"
+              },
+              "entityId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "kind": {
+                "const": "content-period"
+              },
+              "metrics": {
+                "type": "object",
+                "required": [
+                  "views",
+                  "likes",
+                  "comments",
+                  "shares",
+                  "watchSeconds",
+                  "durationSeconds"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "views": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "likes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "comments": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "shares": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "watchSeconds": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "durationSeconds": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              },
+              "tags": {
+                "type": "object",
+                "required": [
+                  "contentId",
+                  "topic",
+                  "format",
+                  "periodStartUtc",
+                  "periodEndUtc",
+                  "cohort"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "contentId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "topic": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "format": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "periodStartUtc": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "periodEndUtc": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "cohort": {
+                    "enum": [
+                      "baseline",
+                      "current"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$comment": "Also enforce semantic constraints, date/window consistency and rule configuration checks listed in GUIDE.md. JSON Schema alone does not check cross-record constraints."
+}

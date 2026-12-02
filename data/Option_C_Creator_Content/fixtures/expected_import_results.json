@@ -1,0 +1,87 @@
+{
+  "mixed_invalid.json": {
+    "acceptedCount": 3,
+    "rejectedCount": 8,
+    "acceptedIds": [
+      1,
+      2,
+      3
+    ],
+    "rejections": [
+      {
+        "recordIndex": 3,
+        "reasons": [
+          "duplicate id"
+        ]
+      },
+      {
+        "recordIndex": 4,
+        "reasons": [
+          "required record fields or unknown fields"
+        ]
+      },
+      {
+        "recordIndex": 5,
+        "reasons": [
+          "unknown kind"
+        ]
+      },
+      {
+        "recordIndex": 6,
+        "reasons": [
+          "id must be positive Int64"
+        ]
+      },
+      {
+        "recordIndex": 7,
+        "reasons": [
+          "invalid UTC timestamp"
+        ]
+      },
+      {
+        "recordIndex": 8,
+        "reasons": [
+          "non-numeric metric"
+        ]
+      },
+      {
+        "recordIndex": 9,
+        "reasons": [
+          "invalid metric fields"
+        ]
+      },
+      {
+        "recordIndex": 10,
+        "reasons": [
+          "empty entityId"
+        ]
+      }
+    ]
+  },
+  "empty.json": {
+    "acceptedCount": 0,
+    "rejectedCount": 0,
+    "result": "empty or insufficient data"
+  },
+  "malformed.json": {
+    "abortLoad": true,
+    "preservePreviousState": true
+  },
+  "invalid_envelope.json": {
+    "abortLoad": true,
+    "preservePreviousState": true
+  },
+  "invalid_configuration.json": {
+    "abortLoad": true,
+    "preservePreviousState": true
+  },
+  "append_valid.json": {
+    "acceptedCount": 1,
+    "rejectedCount": 0
+  },
+  "append_duplicate.json": {
+    "acceptedCount": 0,
+    "rejectedCount": 1,
+    "precondition": "Load sample_verified.json first."
+  }
+}

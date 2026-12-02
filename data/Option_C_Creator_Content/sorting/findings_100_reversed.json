@@ -1,0 +1,1302 @@
+[
+  {
+    "id": "finding-00051",
+    "ruleId": "benchmark",
+    "entityId": "entity-01",
+    "timestampUtc": "2026-10-02T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 0.0,
+    "affectedCount": 14,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      52
+    ]
+  },
+  {
+    "id": "finding-00018",
+    "ruleId": "benchmark",
+    "entityId": "entity-18",
+    "timestampUtc": "2026-10-19T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 1.0,
+    "affectedCount": 18,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      19
+    ]
+  },
+  {
+    "id": "finding-00069",
+    "ruleId": "benchmark",
+    "entityId": "entity-19",
+    "timestampUtc": "2026-10-20T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 1.0,
+    "affectedCount": 32,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      70
+    ]
+  },
+  {
+    "id": "finding-00036",
+    "ruleId": "benchmark",
+    "entityId": "entity-11",
+    "timestampUtc": "2026-11-06T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 2.0,
+    "affectedCount": 36,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      37
+    ]
+  },
+  {
+    "id": "finding-00087",
+    "ruleId": "benchmark",
+    "entityId": "entity-12",
+    "timestampUtc": "2026-11-07T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 2.0,
+    "affectedCount": 13,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      88
+    ]
+  },
+  {
+    "id": "finding-00003",
+    "ruleId": "benchmark",
+    "entityId": "entity-03",
+    "timestampUtc": "2026-10-04T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 3.0,
+    "affectedCount": 3,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      4
+    ]
+  },
+  {
+    "id": "finding-00054",
+    "ruleId": "benchmark",
+    "entityId": "entity-04",
+    "timestampUtc": "2026-10-05T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 3.0,
+    "affectedCount": 17,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      55
+    ]
+  },
+  {
+    "id": "finding-00021",
+    "ruleId": "benchmark",
+    "entityId": "entity-21",
+    "timestampUtc": "2026-10-22T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 4.0,
+    "affectedCount": 21,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      22
+    ]
+  },
+  {
+    "id": "finding-00072",
+    "ruleId": "benchmark",
+    "entityId": "entity-22",
+    "timestampUtc": "2026-10-23T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 4.0,
+    "affectedCount": 35,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      73
+    ]
+  },
+  {
+    "id": "finding-00039",
+    "ruleId": "benchmark",
+    "entityId": "entity-14",
+    "timestampUtc": "2026-11-09T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 5.0,
+    "affectedCount": 2,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      40
+    ]
+  },
+  {
+    "id": "finding-00090",
+    "ruleId": "benchmark",
+    "entityId": "entity-15",
+    "timestampUtc": "2026-11-10T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 5.0,
+    "affectedCount": 16,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      91
+    ]
+  },
+  {
+    "id": "finding-00006",
+    "ruleId": "benchmark",
+    "entityId": "entity-06",
+    "timestampUtc": "2026-10-07T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 6.0,
+    "affectedCount": 6,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      7
+    ]
+  },
+  {
+    "id": "finding-00057",
+    "ruleId": "benchmark",
+    "entityId": "entity-07",
+    "timestampUtc": "2026-10-08T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 6.0,
+    "affectedCount": 20,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      58
+    ]
+  },
+  {
+    "id": "finding-00024",
+    "ruleId": "benchmark",
+    "entityId": "entity-24",
+    "timestampUtc": "2026-10-25T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 7.0,
+    "affectedCount": 24,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      25
+    ]
+  },
+  {
+    "id": "finding-00075",
+    "ruleId": "benchmark",
+    "entityId": "entity-00",
+    "timestampUtc": "2026-10-26T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 7.0,
+    "affectedCount": 1,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      76
+    ]
+  },
+  {
+    "id": "finding-00042",
+    "ruleId": "benchmark",
+    "entityId": "entity-17",
+    "timestampUtc": "2026-11-12T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 8.0,
+    "affectedCount": 5,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      43
+    ]
+  },
+  {
+    "id": "finding-00093",
+    "ruleId": "benchmark",
+    "entityId": "entity-18",
+    "timestampUtc": "2026-11-13T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 8.0,
+    "affectedCount": 19,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      94
+    ]
+  },
+  {
+    "id": "finding-00009",
+    "ruleId": "benchmark",
+    "entityId": "entity-09",
+    "timestampUtc": "2026-10-10T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 9.0,
+    "affectedCount": 9,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      10
+    ]
+  },
+  {
+    "id": "finding-00060",
+    "ruleId": "benchmark",
+    "entityId": "entity-10",
+    "timestampUtc": "2026-10-11T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 9.0,
+    "affectedCount": 23,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      61
+    ]
+  },
+  {
+    "id": "finding-00027",
+    "ruleId": "benchmark",
+    "entityId": "entity-02",
+    "timestampUtc": "2026-10-28T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 10.0,
+    "affectedCount": 27,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      28
+    ]
+  },
+  {
+    "id": "finding-00078",
+    "ruleId": "benchmark",
+    "entityId": "entity-03",
+    "timestampUtc": "2026-10-29T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 10.0,
+    "affectedCount": 4,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      79
+    ]
+  },
+  {
+    "id": "finding-00045",
+    "ruleId": "benchmark",
+    "entityId": "entity-20",
+    "timestampUtc": "2026-11-15T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 11.0,
+    "affectedCount": 8,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      46
+    ]
+  },
+  {
+    "id": "finding-00096",
+    "ruleId": "benchmark",
+    "entityId": "entity-21",
+    "timestampUtc": "2026-11-16T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 11.0,
+    "affectedCount": 22,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      97
+    ]
+  },
+  {
+    "id": "finding-00012",
+    "ruleId": "benchmark",
+    "entityId": "entity-12",
+    "timestampUtc": "2026-10-13T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 12.0,
+    "affectedCount": 12,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      13
+    ]
+  },
+  {
+    "id": "finding-00063",
+    "ruleId": "benchmark",
+    "entityId": "entity-13",
+    "timestampUtc": "2026-10-14T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 12.0,
+    "affectedCount": 26,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      64
+    ]
+  },
+  {
+    "id": "finding-00030",
+    "ruleId": "benchmark",
+    "entityId": "entity-05",
+    "timestampUtc": "2026-10-31T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 13.0,
+    "affectedCount": 30,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      31
+    ]
+  },
+  {
+    "id": "finding-00081",
+    "ruleId": "benchmark",
+    "entityId": "entity-06",
+    "timestampUtc": "2026-11-01T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 13.0,
+    "affectedCount": 7,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      82
+    ]
+  },
+  {
+    "id": "finding-00048",
+    "ruleId": "benchmark",
+    "entityId": "entity-23",
+    "timestampUtc": "2026-11-18T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 14.0,
+    "affectedCount": 11,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      49
+    ]
+  },
+  {
+    "id": "finding-00099",
+    "ruleId": "benchmark",
+    "entityId": "entity-24",
+    "timestampUtc": "2026-11-19T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 14.0,
+    "affectedCount": 25,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      100
+    ]
+  },
+  {
+    "id": "finding-00015",
+    "ruleId": "benchmark",
+    "entityId": "entity-15",
+    "timestampUtc": "2026-10-16T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 15.0,
+    "affectedCount": 15,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      16
+    ]
+  },
+  {
+    "id": "finding-00066",
+    "ruleId": "benchmark",
+    "entityId": "entity-16",
+    "timestampUtc": "2026-10-17T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 15.0,
+    "affectedCount": 29,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      67
+    ]
+  },
+  {
+    "id": "finding-00033",
+    "ruleId": "benchmark",
+    "entityId": "entity-08",
+    "timestampUtc": "2026-11-03T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 16.0,
+    "affectedCount": 33,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      34
+    ]
+  },
+  {
+    "id": "finding-00084",
+    "ruleId": "benchmark",
+    "entityId": "entity-09",
+    "timestampUtc": "2026-11-04T00:00:00Z",
+    "severity": 1,
+    "priorityScore": 16.0,
+    "affectedCount": 10,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      85
+    ]
+  },
+  {
+    "id": "finding-00034",
+    "ruleId": "benchmark",
+    "entityId": "entity-09",
+    "timestampUtc": "2026-11-04T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 0.0,
+    "affectedCount": 34,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      35
+    ]
+  },
+  {
+    "id": "finding-00085",
+    "ruleId": "benchmark",
+    "entityId": "entity-10",
+    "timestampUtc": "2026-11-05T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 0.0,
+    "affectedCount": 11,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      86
+    ]
+  },
+  {
+    "id": "finding-00001",
+    "ruleId": "benchmark",
+    "entityId": "entity-01",
+    "timestampUtc": "2026-10-02T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 1.0,
+    "affectedCount": 1,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      2
+    ]
+  },
+  {
+    "id": "finding-00052",
+    "ruleId": "benchmark",
+    "entityId": "entity-02",
+    "timestampUtc": "2026-10-03T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 1.0,
+    "affectedCount": 15,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      53
+    ]
+  },
+  {
+    "id": "finding-00019",
+    "ruleId": "benchmark",
+    "entityId": "entity-19",
+    "timestampUtc": "2026-10-20T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 2.0,
+    "affectedCount": 19,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      20
+    ]
+  },
+  {
+    "id": "finding-00070",
+    "ruleId": "benchmark",
+    "entityId": "entity-20",
+    "timestampUtc": "2026-10-21T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 2.0,
+    "affectedCount": 33,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      71
+    ]
+  },
+  {
+    "id": "finding-00037",
+    "ruleId": "benchmark",
+    "entityId": "entity-12",
+    "timestampUtc": "2026-11-07T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 3.0,
+    "affectedCount": 0,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      38
+    ]
+  },
+  {
+    "id": "finding-00088",
+    "ruleId": "benchmark",
+    "entityId": "entity-13",
+    "timestampUtc": "2026-11-08T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 3.0,
+    "affectedCount": 14,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      89
+    ]
+  },
+  {
+    "id": "finding-00004",
+    "ruleId": "benchmark",
+    "entityId": "entity-04",
+    "timestampUtc": "2026-10-05T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 4.0,
+    "affectedCount": 4,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      5
+    ]
+  },
+  {
+    "id": "finding-00055",
+    "ruleId": "benchmark",
+    "entityId": "entity-05",
+    "timestampUtc": "2026-10-06T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 4.0,
+    "affectedCount": 18,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      56
+    ]
+  },
+  {
+    "id": "finding-00022",
+    "ruleId": "benchmark",
+    "entityId": "entity-22",
+    "timestampUtc": "2026-10-23T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 5.0,
+    "affectedCount": 22,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      23
+    ]
+  },
+  {
+    "id": "finding-00073",
+    "ruleId": "benchmark",
+    "entityId": "entity-23",
+    "timestampUtc": "2026-10-24T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 5.0,
+    "affectedCount": 36,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      74
+    ]
+  },
+  {
+    "id": "finding-00040",
+    "ruleId": "benchmark",
+    "entityId": "entity-15",
+    "timestampUtc": "2026-11-10T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 6.0,
+    "affectedCount": 3,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      41
+    ]
+  },
+  {
+    "id": "finding-00091",
+    "ruleId": "benchmark",
+    "entityId": "entity-16",
+    "timestampUtc": "2026-11-11T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 6.0,
+    "affectedCount": 17,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      92
+    ]
+  },
+  {
+    "id": "finding-00007",
+    "ruleId": "benchmark",
+    "entityId": "entity-07",
+    "timestampUtc": "2026-10-08T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 7.0,
+    "affectedCount": 7,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      8
+    ]
+  },
+  {
+    "id": "finding-00058",
+    "ruleId": "benchmark",
+    "entityId": "entity-08",
+    "timestampUtc": "2026-10-09T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 7.0,
+    "affectedCount": 21,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      59
+    ]
+  },
+  {
+    "id": "finding-00025",
+    "ruleId": "benchmark",
+    "entityId": "entity-00",
+    "timestampUtc": "2026-10-26T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 8.0,
+    "affectedCount": 25,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      26
+    ]
+  },
+  {
+    "id": "finding-00076",
+    "ruleId": "benchmark",
+    "entityId": "entity-01",
+    "timestampUtc": "2026-10-27T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 8.0,
+    "affectedCount": 2,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      77
+    ]
+  },
+  {
+    "id": "finding-00043",
+    "ruleId": "benchmark",
+    "entityId": "entity-18",
+    "timestampUtc": "2026-11-13T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 9.0,
+    "affectedCount": 6,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      44
+    ]
+  },
+  {
+    "id": "finding-00094",
+    "ruleId": "benchmark",
+    "entityId": "entity-19",
+    "timestampUtc": "2026-11-14T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 9.0,
+    "affectedCount": 20,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      95
+    ]
+  },
+  {
+    "id": "finding-00010",
+    "ruleId": "benchmark",
+    "entityId": "entity-10",
+    "timestampUtc": "2026-10-11T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 10.0,
+    "affectedCount": 10,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      11
+    ]
+  },
+  {
+    "id": "finding-00061",
+    "ruleId": "benchmark",
+    "entityId": "entity-11",
+    "timestampUtc": "2026-10-12T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 10.0,
+    "affectedCount": 24,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      62
+    ]
+  },
+  {
+    "id": "finding-00028",
+    "ruleId": "benchmark",
+    "entityId": "entity-03",
+    "timestampUtc": "2026-10-29T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 11.0,
+    "affectedCount": 28,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      29
+    ]
+  },
+  {
+    "id": "finding-00079",
+    "ruleId": "benchmark",
+    "entityId": "entity-04",
+    "timestampUtc": "2026-10-30T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 11.0,
+    "affectedCount": 5,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      80
+    ]
+  },
+  {
+    "id": "finding-00046",
+    "ruleId": "benchmark",
+    "entityId": "entity-21",
+    "timestampUtc": "2026-11-16T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 12.0,
+    "affectedCount": 9,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      47
+    ]
+  },
+  {
+    "id": "finding-00097",
+    "ruleId": "benchmark",
+    "entityId": "entity-22",
+    "timestampUtc": "2026-11-17T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 12.0,
+    "affectedCount": 23,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      98
+    ]
+  },
+  {
+    "id": "finding-00013",
+    "ruleId": "benchmark",
+    "entityId": "entity-13",
+    "timestampUtc": "2026-10-14T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 13.0,
+    "affectedCount": 13,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      14
+    ]
+  },
+  {
+    "id": "finding-00064",
+    "ruleId": "benchmark",
+    "entityId": "entity-14",
+    "timestampUtc": "2026-10-15T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 13.0,
+    "affectedCount": 27,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      65
+    ]
+  },
+  {
+    "id": "finding-00031",
+    "ruleId": "benchmark",
+    "entityId": "entity-06",
+    "timestampUtc": "2026-11-01T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 14.0,
+    "affectedCount": 31,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      32
+    ]
+  },
+  {
+    "id": "finding-00082",
+    "ruleId": "benchmark",
+    "entityId": "entity-07",
+    "timestampUtc": "2026-11-02T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 14.0,
+    "affectedCount": 8,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      83
+    ]
+  },
+  {
+    "id": "finding-00100",
+    "ruleId": "benchmark",
+    "entityId": "entity-00",
+    "timestampUtc": "2026-10-01T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 15.0,
+    "affectedCount": 26,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      1
+    ]
+  },
+  {
+    "id": "finding-00049",
+    "ruleId": "benchmark",
+    "entityId": "entity-24",
+    "timestampUtc": "2026-11-19T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 15.0,
+    "affectedCount": 12,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      50
+    ]
+  },
+  {
+    "id": "finding-00016",
+    "ruleId": "benchmark",
+    "entityId": "entity-16",
+    "timestampUtc": "2026-10-17T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 16.0,
+    "affectedCount": 16,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      17
+    ]
+  },
+  {
+    "id": "finding-00067",
+    "ruleId": "benchmark",
+    "entityId": "entity-17",
+    "timestampUtc": "2026-10-18T00:00:00Z",
+    "severity": 2,
+    "priorityScore": 16.0,
+    "affectedCount": 30,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      68
+    ]
+  },
+  {
+    "id": "finding-00017",
+    "ruleId": "benchmark",
+    "entityId": "entity-17",
+    "timestampUtc": "2026-10-18T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 0.0,
+    "affectedCount": 17,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      18
+    ]
+  },
+  {
+    "id": "finding-00068",
+    "ruleId": "benchmark",
+    "entityId": "entity-18",
+    "timestampUtc": "2026-10-19T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 0.0,
+    "affectedCount": 31,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      69
+    ]
+  },
+  {
+    "id": "finding-00035",
+    "ruleId": "benchmark",
+    "entityId": "entity-10",
+    "timestampUtc": "2026-11-05T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 1.0,
+    "affectedCount": 35,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      36
+    ]
+  },
+  {
+    "id": "finding-00086",
+    "ruleId": "benchmark",
+    "entityId": "entity-11",
+    "timestampUtc": "2026-11-06T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 1.0,
+    "affectedCount": 12,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      87
+    ]
+  },
+  {
+    "id": "finding-00002",
+    "ruleId": "benchmark",
+    "entityId": "entity-02",
+    "timestampUtc": "2026-10-03T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 2.0,
+    "affectedCount": 2,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      3
+    ]
+  },
+  {
+    "id": "finding-00053",
+    "ruleId": "benchmark",
+    "entityId": "entity-03",
+    "timestampUtc": "2026-10-04T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 2.0,
+    "affectedCount": 16,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      54
+    ]
+  },
+  {
+    "id": "finding-00020",
+    "ruleId": "benchmark",
+    "entityId": "entity-20",
+    "timestampUtc": "2026-10-21T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 3.0,
+    "affectedCount": 20,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      21
+    ]
+  },
+  {
+    "id": "finding-00071",
+    "ruleId": "benchmark",
+    "entityId": "entity-21",
+    "timestampUtc": "2026-10-22T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 3.0,
+    "affectedCount": 34,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      72
+    ]
+  },
+  {
+    "id": "finding-00038",
+    "ruleId": "benchmark",
+    "entityId": "entity-13",
+    "timestampUtc": "2026-11-08T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 4.0,
+    "affectedCount": 1,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      39
+    ]
+  },
+  {
+    "id": "finding-00089",
+    "ruleId": "benchmark",
+    "entityId": "entity-14",
+    "timestampUtc": "2026-11-09T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 4.0,
+    "affectedCount": 15,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      90
+    ]
+  },
+  {
+    "id": "finding-00005",
+    "ruleId": "benchmark",
+    "entityId": "entity-05",
+    "timestampUtc": "2026-10-06T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 5.0,
+    "affectedCount": 5,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      6
+    ]
+  },
+  {
+    "id": "finding-00056",
+    "ruleId": "benchmark",
+    "entityId": "entity-06",
+    "timestampUtc": "2026-10-07T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 5.0,
+    "affectedCount": 19,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      57
+    ]
+  },
+  {
+    "id": "finding-00023",
+    "ruleId": "benchmark",
+    "entityId": "entity-23",
+    "timestampUtc": "2026-10-24T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 6.0,
+    "affectedCount": 23,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      24
+    ]
+  },
+  {
+    "id": "finding-00074",
+    "ruleId": "benchmark",
+    "entityId": "entity-24",
+    "timestampUtc": "2026-10-25T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 6.0,
+    "affectedCount": 0,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      75
+    ]
+  },
+  {
+    "id": "finding-00041",
+    "ruleId": "benchmark",
+    "entityId": "entity-16",
+    "timestampUtc": "2026-11-11T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 7.0,
+    "affectedCount": 4,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      42
+    ]
+  },
+  {
+    "id": "finding-00092",
+    "ruleId": "benchmark",
+    "entityId": "entity-17",
+    "timestampUtc": "2026-11-12T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 7.0,
+    "affectedCount": 18,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      93
+    ]
+  },
+  {
+    "id": "finding-00008",
+    "ruleId": "benchmark",
+    "entityId": "entity-08",
+    "timestampUtc": "2026-10-09T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 8.0,
+    "affectedCount": 8,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      9
+    ]
+  },
+  {
+    "id": "finding-00059",
+    "ruleId": "benchmark",
+    "entityId": "entity-09",
+    "timestampUtc": "2026-10-10T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 8.0,
+    "affectedCount": 22,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      60
+    ]
+  },
+  {
+    "id": "finding-00026",
+    "ruleId": "benchmark",
+    "entityId": "entity-01",
+    "timestampUtc": "2026-10-27T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 9.0,
+    "affectedCount": 26,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      27
+    ]
+  },
+  {
+    "id": "finding-00077",
+    "ruleId": "benchmark",
+    "entityId": "entity-02",
+    "timestampUtc": "2026-10-28T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 9.0,
+    "affectedCount": 3,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      78
+    ]
+  },
+  {
+    "id": "finding-00044",
+    "ruleId": "benchmark",
+    "entityId": "entity-19",
+    "timestampUtc": "2026-11-14T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 10.0,
+    "affectedCount": 7,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      45
+    ]
+  },
+  {
+    "id": "finding-00095",
+    "ruleId": "benchmark",
+    "entityId": "entity-20",
+    "timestampUtc": "2026-11-15T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 10.0,
+    "affectedCount": 21,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      96
+    ]
+  },
+  {
+    "id": "finding-00011",
+    "ruleId": "benchmark",
+    "entityId": "entity-11",
+    "timestampUtc": "2026-10-12T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 11.0,
+    "affectedCount": 11,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      12
+    ]
+  },
+  {
+    "id": "finding-00062",
+    "ruleId": "benchmark",
+    "entityId": "entity-12",
+    "timestampUtc": "2026-10-13T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 11.0,
+    "affectedCount": 25,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      63
+    ]
+  },
+  {
+    "id": "finding-00029",
+    "ruleId": "benchmark",
+    "entityId": "entity-04",
+    "timestampUtc": "2026-10-30T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 12.0,
+    "affectedCount": 29,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      30
+    ]
+  },
+  {
+    "id": "finding-00080",
+    "ruleId": "benchmark",
+    "entityId": "entity-05",
+    "timestampUtc": "2026-10-31T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 12.0,
+    "affectedCount": 6,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      81
+    ]
+  },
+  {
+    "id": "finding-00047",
+    "ruleId": "benchmark",
+    "entityId": "entity-22",
+    "timestampUtc": "2026-11-17T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 13.0,
+    "affectedCount": 10,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      48
+    ]
+  },
+  {
+    "id": "finding-00098",
+    "ruleId": "benchmark",
+    "entityId": "entity-23",
+    "timestampUtc": "2026-11-18T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 13.0,
+    "affectedCount": 24,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      99
+    ]
+  },
+  {
+    "id": "finding-00014",
+    "ruleId": "benchmark",
+    "entityId": "entity-14",
+    "timestampUtc": "2026-10-15T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 14.0,
+    "affectedCount": 14,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      15
+    ]
+  },
+  {
+    "id": "finding-00065",
+    "ruleId": "benchmark",
+    "entityId": "entity-15",
+    "timestampUtc": "2026-10-16T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 14.0,
+    "affectedCount": 28,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      66
+    ]
+  },
+  {
+    "id": "finding-00032",
+    "ruleId": "benchmark",
+    "entityId": "entity-07",
+    "timestampUtc": "2026-11-02T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 15.0,
+    "affectedCount": 32,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      33
+    ]
+  },
+  {
+    "id": "finding-00083",
+    "ruleId": "benchmark",
+    "entityId": "entity-08",
+    "timestampUtc": "2026-11-03T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 15.0,
+    "affectedCount": 9,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      84
+    ]
+  },
+  {
+    "id": "finding-00050",
+    "ruleId": "benchmark",
+    "entityId": "entity-00",
+    "timestampUtc": "2026-10-01T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 16.0,
+    "affectedCount": 13,
+    "explanation": "Synthetic sorting fixture; not a domain alert.",
+    "supportingRecordIds": [
+      51
+    ]
+  }
+]

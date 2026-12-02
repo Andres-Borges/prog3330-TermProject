@@ -1,0 +1,69 @@
+{
+  "instruction": "For each listed dataset size, use these exact queries for both increasing and shuffled files, and for AVL and linear lookup. Preserve query order. IDs refer to alternative scale files, not sample_verified.json.",
+  "sizes": {
+    "100": {
+      "queries": [
+        1,
+        50,
+        100,
+        101,
+        9223372036854775806
+      ],
+      "expectedFound": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "1000": {
+      "queries": [
+        1,
+        500,
+        1000,
+        1001,
+        9223372036854775806
+      ],
+      "expectedFound": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "10000": {
+      "queries": [
+        1,
+        5000,
+        10000,
+        10001,
+        9223372036854775806
+      ],
+      "expectedFound": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    "1000000": {
+      "queries": [
+        1,
+        500000,
+        1000000,
+        1000001,
+        9223372036854775806
+      ],
+      "expectedFound": [
+        true,
+        true,
+        true,
+        false,
+        false
+      ]
+    }
+  }
+}
