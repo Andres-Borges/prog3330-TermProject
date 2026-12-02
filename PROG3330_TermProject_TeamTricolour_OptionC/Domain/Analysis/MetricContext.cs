@@ -16,7 +16,7 @@ public sealed class MetricContext
 
     public IReadOnlyList<long> SupportingRecordIds { get; }
 
-    public double PriorityScore => GetHashCode(MetricNames.PriorityScore) ?? 0;
+    public double PriorityScore => Get(MetricNames.PriorityScore) ?? 0;
 
     public long AffectedCount => (long)(Get(MetricNames.AffectedCount) ?? 0);
 
@@ -40,7 +40,7 @@ public sealed class MetricContext
         this.values = values;
     }
 
-    public static MetricContext FromValues(string groupKey, IReadOnlyDictionary<string, double?> values, IReadOnlyList<long>? supporitngRecordIds = null)
+    public static MetricContext FromValues(string groupKey, IReadOnlyDictionary<string, double?> values, IReadOnlyList<long>? supportingRecordIds = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(groupKey);
         ArgumentNullException.ThrowIfNull(values);
@@ -62,7 +62,7 @@ public sealed class MetricContext
         var v = new Dictionary<string, double?>(StringComparer.Ordinal)
         {
             [MetricNames.BaselineCount] = Baseline.Rows,
-            [MetricNames.CurrentCOunt] = Current.Rows,
+            [MetricNames.CurrentCount] = Current.Rows,
             [MetricNames.Views] = Current.Views,
             [MetricNames.Likes] = Current.Likes,
             [MetricNames.Comments] = Current.Comments,
@@ -71,6 +71,8 @@ public sealed class MetricContext
             [MetricNames.BaselineViews] = Baseline.Views,
             [MetricNames.AffectedCount] = Current.Views
         };
+
+        return v;
     }
 
     // TODO: There's going to be more here, just getting the minimal amount done so that everyone has access to this.

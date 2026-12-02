@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/Domain/">
+    <Project Path="Domain/Cca.Domain.csproj" />
+  </Folder>
+</Solution>
