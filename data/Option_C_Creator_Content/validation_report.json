@@ -1,0 +1,140 @@
+{
+  "option": "C",
+  "version": "2026.11.20-v1",
+  "sampleRecords": 151,
+  "sampleFindings": 4,
+  "sampleFindingTypes": 3,
+  "sparseCasePresent": true,
+  "smallSampleFixedArithmeticChecks": "PASS",
+  "sampleSchemaValidation": "PASS: complete small sample validated with JSON Schema and format checking",
+  "scaleFiles": [
+    {
+      "file": "data_100_increasing.json",
+      "recordCount": 100,
+      "uniqueIds": 100,
+      "accepted": 100,
+      "rejected": 0,
+      "order": "increasing",
+      "kinds": {
+        "content-period": 100
+      },
+      "cohorts": {
+        "baseline": 50,
+        "current": 50
+      },
+      "bytes": 40111,
+      "sha256": "7e647ebf55968b1809d9693e5e1a3864af572eacdeecab2526b089118f531bcc",
+      "status": "PASS"
+    },
+    {
+      "file": "data_100_shuffled.json",
+      "recordCount": 100,
+      "uniqueIds": 100,
+      "accepted": 100,
+      "rejected": 0,
+      "order": "shuffled",
+      "kinds": {
+        "content-period": 100
+      },
+      "cohorts": {
+        "current": 50,
+        "baseline": 50
+      },
+      "bytes": 40111,
+      "sha256": "94d0855e1324137ceb537e89ed416e2e83c5489ed254ede799333515506e6e86",
+      "status": "PASS"
+    },
+    {
+      "file": "data_1000_increasing.json",
+      "recordCount": 1000,
+      "uniqueIds": 1000,
+      "accepted": 1000,
+      "rejected": 0,
+      "order": "increasing",
+      "kinds": {
+        "content-period": 1000
+      },
+      "cohorts": {
+        "baseline": 500,
+        "current": 500
+      },
+      "bytes": 380164,
+      "sha256": "5f9f5027fe75e6b960e3961049efa6733fa76056e6341696a3a7b856d628a55b",
+      "status": "PASS"
+    },
+    {
+      "file": "data_1000_shuffled.json",
+      "recordCount": 1000,
+      "uniqueIds": 1000,
+      "accepted": 1000,
+      "rejected": 0,
+      "order": "shuffled",
+      "kinds": {
+        "content-period": 1000
+      },
+      "cohorts": {
+        "current": 500,
+        "baseline": 500
+      },
+      "bytes": 380164,
+      "sha256": "4173246c4a292cb78c6f025f5c9d23495df930312109116d9f1a74950e9624bf",
+      "status": "PASS"
+    },
+    {
+      "file": "data_10000_increasing.json",
+      "recordCount": 10000,
+      "uniqueIds": 10000,
+      "accepted": 10000,
+      "rejected": 0,
+      "order": "increasing",
+      "kinds": {
+        "content-period": 10000
+      },
+      "cohorts": {
+        "baseline": 5000,
+        "current": 5000
+      },
+      "bytes": 3789914,
+      "sha256": "881e884c5bb18aff3ac28814c023795311c7f2033f815ee5d484b812975e9626",
+      "status": "PASS"
+    },
+    {
+      "file": "data_10000_shuffled.json",
+      "recordCount": 10000,
+      "uniqueIds": 10000,
+      "accepted": 10000,
+      "rejected": 0,
+      "order": "shuffled",
+      "kinds": {
+        "content-period": 10000
+      },
+      "cohorts": {
+        "baseline": 5000,
+        "current": 5000
+      },
+      "bytes": 3789914,
+      "sha256": "d85f2e3ef4254d7a3c8210e941c5b3d7ed3c0004c200df0d9afbdd580d93511a",
+      "status": "PASS"
+    },
+    {
+      "file": "data_1000000_shuffled.json",
+      "recordCount": 1000000,
+      "uniqueIds": 1000000,
+      "accepted": 1000000,
+      "rejected": 0,
+      "order": "shuffled",
+      "kinds": {
+        "content-period": 1000000
+      },
+      "cohorts": {
+        "current": 500000,
+        "baseline": 500000
+      },
+      "bytes": 380748505,
+      "sha256": "c8430b701f9365c7e4061d4aae6596e57eb052c7bc36cbb448508ca0414be66e",
+      "status": "PASS"
+    }
+  ],
+  "largeFileValidation": "Every row parsed, IDs checked for uniqueness, required fields and semantic constraints checked. B error/session foreign keys checked. Header/footer verified; actual row counts and SHA-256 recorded.",
+  "elapsedSeconds": 14.24
+}

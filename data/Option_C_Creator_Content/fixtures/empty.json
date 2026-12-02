@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0",
+  "option": "C",
+  "evaluationTimeUtc": "2026-11-20T00:00:00Z",
+  "configuration": {
+    "datasetVersion": "2026.11.20-v1",
+    "seed": 3330666,
+    "synthetic": true,
+    "windows": {
+      "baseline": {
+        "startUtc": "2026-10-01T00:00:00Z",
+        "endUtc": "2026-10-26T00:00:00Z"
+      },
+      "current": {
+        "startUtc": "2026-10-26T00:00:00Z",
+        "endUtc": "2026-11-20T00:00:00Z"
+      },
+      "endpointConvention": "start-inclusive,end-exclusive"
+    },
+    "grouping": "topic/format; sums of period totals",
+    "featureRange": {
+      "minimum": 0,
+      "maximum": 100
+    },
+    "sensorRanges": {
+      "temperature": {
+        "minimum": -50,
+        "maximum": 60,
+        "unit": "C"
+      },
+      "pm25": {
+        "minimum": 0,
+        "maximum": 500,
+        "unit": "ug/m3"
+      }
+    },
+    "sensorCadenceHours": 24,
+    "staleAfterHours": 24,
+    "sustainedIncreaseThreshold": 0.25,
+    "dailyCompletenessMinimum": 0.9,
+    "positiveClass": 1,
+    "roundingDecimalPlaces": 6,
+    "ruleTrees": [
+      {
+        "id": "C-engagement-decline",
+        "severity": 3,
+        "tree": {
+          "type": "AND",
+          "children": [
+            {
+              "type": "MinimumSample",
+              "metric": "currentCount",
+              "operator": ">=",
+              "threshold": 5
+            },
+            {
+              "type": "MinimumSample",
+              "metric": "baselineCount",
+              "operator": ">=",
+              "threshold": 5
+            },
+            {
+              "type": "OR",
+              "children": [
+                {
+                  "type": "EngagementDecline",
+                  "metric": "engagementChange",
+                  "operator": "<",
+                  "threshold": -0.25
+                },
+                {
+                  "type": "AND",
+                  "children": [
+                    {
+                      "type": "LowEngagement",
+                      "metric": "engagementRate",
+                      "operator": "<",
+                      "threshold": 0.03
+                    },
+                    {
+                      "type": "MinimumSample",
+                      "metric": "views",
+                      "operator": ">=",
+                      "threshold": 100
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "C-retention-review",
+        "severity": 2,
+        "tree": {
+          "type": "OR",
+          "children": [
+            {
+              "type": "AND",
+              "children": [
+                {
+                  "type": "LowRetention",
+                  "metric": "retention",
+                  "operator": "<",
+                  "threshold": 0.4
+                },
+                {
+                  "type": "MinimumSample",
+                  "metric": "views",
+                  "operator": ">=",
+                  "threshold": 100
+                }
+              ]
+            },
+            {
+              "type": "AND",
+              "children": [
+                {
+                  "type": "RetentionDecline",
+                  "metric": "retentionChange",
+                  "operator": "<",
+                  "threshold": -0.2
+                },
+                {
+                  "type": "MinimumSample",
+                  "metric": "currentCount",
+                  "operator": ">=",
+                  "threshold": 5
+                },
+                {
+                  "type": "MinimumSample",
+                  "metric": "baselineCount",
+                  "operator": ">=",
+                  "threshold": 5
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "C-view-growth",
+        "severity": 1,
+        "tree": {
+          "type": "AND",
+          "children": [
+            {
+              "type": "MinimumSample",
+              "metric": "currentCount",
+              "operator": ">=",
+              "threshold": 5
+            },
+            {
+              "type": "MinimumSample",
+              "metric": "baselineCount",
+              "operator": ">=",
+              "threshold": 5
+            },
+            {
+              "type": "ViewGrowth",
+              "metric": "viewsChange",
+              "operator": ">",
+              "threshold": 0.5
+            }
+          ]
+        }
+      }
+    ],
+    "rankingModes": {
+      "severity": [
+        "severity DESC",
+        "priorityScore DESC",
+        "timestampUtc DESC",
+        "id ORDINAL ASC"
+      ],
+      "impact": [
+        "affectedCount DESC",
+        "severity DESC",
+        "timestampUtc DESC",
+        "id ORDINAL ASC"
+      ]
+    },
+    "priorityDefinition": "Use the priorityScore formula in GUIDE.md; round to 6 decimals before ranking."
+  },
+  "records": []
+}

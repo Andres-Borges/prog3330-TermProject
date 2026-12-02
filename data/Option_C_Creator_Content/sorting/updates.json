@@ -1,0 +1,23 @@
+{
+  "append": {
+    "id": "finding-new",
+    "ruleId": "benchmark",
+    "entityId": "entity-new",
+    "timestampUtc": "2026-11-20T00:00:00Z",
+    "severity": 3,
+    "priorityScore": 99.0,
+    "affectedCount": 99,
+    "explanation": "Append fixture",
+    "supportingRecordIds": [
+      1
+    ]
+  },
+  "priorityUpdate": {
+    "id": "finding-00001",
+    "severity": 3,
+    "priorityScore": 100.0
+  },
+  "expectedFirstAfterAppend": "finding-new",
+  "expectedFirstAfterPriorityUpdate": "finding-00001",
+  "precondition": "Use findings_100_sorted.json; apply append first, then update; severity ranking."
+}
