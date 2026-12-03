@@ -12,7 +12,7 @@ public enum ComparisonOperator
     GreaterThanOrEqual
 }
 
-public static class ComparisonOperator
+public static class ComparisonOperators
 {
     public static bool TryParse(string? text, out ComparisonOperator op)
     {
@@ -31,7 +31,7 @@ public static class ComparisonOperator
         ComparisonOperator.LessThan => "<",
         ComparisonOperator.LessThanOrEqual => "<=",
         ComparisonOperator.GreaterThan => ">",
-        ComparisonOperator.GreaterThanOrEqual => "=>",
+        ComparisonOperator.GreaterThanOrEqual => ">=",
         _ => throw new ArgumentOutOfRangeException(nameof(op), op, null)
     };
 
