@@ -63,6 +63,7 @@ public sealed class MetricContext
         {
             [MetricNames.BaselineCount] = Baseline.Rows,
             [MetricNames.CurrentCount] = Current.Rows,
+            [MetricNames.AllCount] = AllCount,
             [MetricNames.Views] = Current.Views,
             [MetricNames.Likes] = Current.Likes,
             [MetricNames.Comments] = Current.Comments,

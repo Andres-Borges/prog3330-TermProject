@@ -14,5 +14,17 @@ public sealed class RuleRoot
 
     public IRule Tree { get; }
 
+    public RuleRoot(string id, int severity, IRule tree)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        ArgumentOutOfRangeException.ThrowIfLessThan(severity, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(severity, 3);
+        ArgumentNullException.ThrowIfNull(tree);
+
+        Id = id;
+        Severity = severity;
+        Tree = tree;
+    }
+
     public RuleResult Evaluate(MetricContext context) => Tree.Evaluate(context);
 }
