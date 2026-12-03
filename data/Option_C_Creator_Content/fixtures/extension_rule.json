@@ -1,0 +1,8 @@
+{
+  "ruleId": "C-extension-volume",
+  "newLeafType": "MinimumAffectedVolume",
+  "metric": "affectedCount",
+  "operator": ">=",
+  "threshold": 5,
+  "task": "Add this new leaf through your creation mechanism; existing rules must retain identical outputs. This is an exercise specification, not an added baseline requirement."
+}

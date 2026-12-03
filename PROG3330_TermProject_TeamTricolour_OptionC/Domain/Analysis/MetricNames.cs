@@ -22,8 +22,6 @@ public static class MetricNames
 
     public const string WatchSeconds = "watchSeconds";
 
-    public const string Shares = "shares";
-
     public const string BaselineViews = "baselineViews";
 
     public const string AffectedCount = "affectedCount";
@@ -37,7 +35,7 @@ public static class MetricNames
     public const string BaselineRetention = "baselineRetention";
 
     public const string ViewsChange = "viewsChange";
-    
+
     public const string EngagementChange = "engagementChange";
 
     public const string RetentionChange = "retentionChange";

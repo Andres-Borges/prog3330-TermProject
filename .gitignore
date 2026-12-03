@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio / Rider per-machine files
+.vs/
+.idea/
+*.user
+*.suo
+*.rsuser
+
+# Test results and run output (reports, experiment tables)
+TestResults/
+out/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# The one-million-record file is ~380 MB, over GitHub's 100 MB limit.
+# Keep it locally next to the pack; never commit it.
+data/Option_C_Creator_Content/data_1000000_shuffled.json
