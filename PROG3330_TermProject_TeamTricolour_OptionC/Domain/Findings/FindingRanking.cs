@@ -2,8 +2,6 @@
 
 // TODO: Write docu comments
 
-using System.Threading.Channels;
-
 namespace Cca.Domain.Findings;
 
 public sealed class FindingRanking : IComparer<Finding>
@@ -26,7 +24,7 @@ public sealed class FindingRanking : IComparer<Finding>
         
         for (int i = 0; i < keys.Count; i++)
         {
-            string[] parts = (keys[i] ?? "").Split("", StringSplitOptions.RemoveEmptyEntries);
+            string[] parts = (keys[i] ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
             string field = parts.Length > 0 ? parts[0] : "";
             bool ordinal = parts.Length == 3 && field == "id" && parts[1] == "ORDINAL";
 
@@ -51,9 +49,11 @@ public sealed class FindingRanking : IComparer<Finding>
             int result = field switch
             {
                 "severity" => x.Severity.CompareTo(y.Severity),
-                "priorityScore" => x.AffectedCount.CompareTo(y.AffectedCount),
-                "timestampeUtc" => x.TimestampUtc.CompareTo(y.TimestampUtc),
-                _ => string.CompareOrdinal(x.Id, y.Id)
+                "priorityScore" => x.PriorityScore.CompareTo(y.PriorityScore),
+                "affectedCount" => x.AffectedCount.CompareTo(y.AffectedCount),
+                "timestampUtc" => x.TimestampUtc.CompareTo(y.TimestampUtc),
+                "id" => string.CompareOrdinal(x.Id, y.Id),
+                _ => throw new InvalidOperationException($"Unknown ranking field '{field}'.")
             };
 
             if (result != 0) return descending ? -result : result;
