@@ -30,7 +30,7 @@ public sealed class MergeSorter : FindingSorter
                 : items[left++];
         
         while (left < middle) buffer[next++] = items[left++];
-        while (left < end) buffer[next++] = items[right++];
+        while (right < end) buffer[next++] = items[right++];
 
         Array.Copy(buffer, start, items, start, end - start);
     }

@@ -13,7 +13,7 @@ public sealed class InspectionResult
     public RuleRoot? Root { get; }
     public string? GroupKey { get; }
     public IReadOnlyList<InspectedNode> Nodes { get; }
-    public IReadOnlyList<long> SupportingRecordsIds { get; }
+    public IReadOnlyList<long> SupportingRecordIds { get; }
     public string? Message { get; }
     public IReadOnlyList<string> ValidChoices { get; }
     public bool Succeeded => Message is null;
@@ -23,7 +23,7 @@ public sealed class InspectionResult
         Root = root;
         GroupKey = groupKey;
         Nodes = nodes;
-        SupportingRecordsIds = supportingRecordIds;
+        SupportingRecordIds = supportingRecordIds;
         Message = message;
         ValidChoices = validChoices;
     }

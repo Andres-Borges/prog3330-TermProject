@@ -51,7 +51,7 @@ public sealed class RuleInspector
 
             foreach (MetricContext g in groups) keys.Add(g.GroupKey);
 
-            return InspectionResult.Problem($"Unknown group '{groupKey}.", keys);
+            return InspectionResult.Problem($"Unknown group '{groupKey}'.", keys);
         }
 
         RuleResult result = root.Evaluate(group);

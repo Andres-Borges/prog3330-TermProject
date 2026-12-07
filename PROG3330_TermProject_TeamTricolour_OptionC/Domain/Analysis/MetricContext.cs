@@ -59,7 +59,30 @@ public sealed class MetricContext
 
     private Dictionary<string, double?> ComputeValues()
     {
-        var v = new Dictionary<string, double?>(StringComparer.Ordinal)
+        // Rates come totals (sum over sum, divided once)
+        double? engagementRate = Current.Engagement.Value;
+        double? baselineEngagementRate = Baseline.Engagement.Value;
+        double? retention = Current.Retention.Value;
+        double? baselineRetention = Baseline.Retention.Value;
+
+        // -1 (down 100%) is an acceptabl value (no current views with some baseline views)
+        double? viewsChange = Baseline.Views == 0
+            ? null
+            : (double)(Current.Views - Baseline.Views) / Baseline.Views;
+        
+        double? engagementChange = engagementRate is null || baselineEngagementRate is null || baselineEngagementRate == 0
+            ? null
+            : (engagementRate - baselineEngagementRate) / baselineEngagementRate;
+        
+        // Rate difference in percentage points - not relative change.
+        double? retentionChange = retention is null || baselineRetention is null
+            ? null
+            : retention - baselineRetention;
+        
+        // Undefined stuff counts as 0 so that the score itself never becomes undefined.
+        double priorityScore = 100 * Math.Max(Math.Abs(viewsChange ?? 0), Math.Max(Math.Abs(engagementChange ?? 0), 1 - (retention ?? 1)));
+
+        return new Dictionary<string, double?>(StringComparer.Ordinal)
         {
             [MetricNames.BaselineCount] = Baseline.Rows,
             [MetricNames.CurrentCount] = Current.Rows,
@@ -70,11 +93,15 @@ public sealed class MetricContext
             [MetricNames.Shares] = Current.Shares,
             [MetricNames.WatchSeconds] = Current.WatchSeconds,
             [MetricNames.BaselineViews] = Baseline.Views,
-            [MetricNames.AffectedCount] = Current.Views
+            [MetricNames.AffectedCount] = Current.Views,
+            [MetricNames.EngagementRate] = engagementRate,
+            [MetricNames.BaselineEngagementRate] = baselineEngagementRate,
+            [MetricNames.Retention] = retention,
+            [MetricNames.BaselineRetention] = baselineRetention,
+            [MetricNames.ViewsChange] = viewsChange,
+            [MetricNames.EngagementChange] = engagementChange,
+            [MetricNames.RetentionChange] = retentionChange,
+            [MetricNames.PriorityScore] = priorityScore
         };
-
-        return v;
     }
-
-    // TODO: There's going to be more here, just getting the minimal amount done so that everyone has access to this.
 }

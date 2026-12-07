@@ -44,9 +44,9 @@ public sealed class RuleTreeBuilder
             }
 
             if (string.IsNullOrWhiteSpace(spec.Id)) errors.Add($"{path}: id can't be blank");
-            else if (!seenIds.Add(spec.Id)) errors.Add($"{path}: duplicate rule id '{spec.Id}");
+            else if (!seenIds.Add(spec.Id)) errors.Add($"{path}: duplicate rule id '{spec.Id}'");
 
-            if (spec.Severity is < 1 or > 3) errors.Add($"{path}: seveirty has to be 1, 2, or 3, not {spec.Severity}");
+            if (spec.Severity is < 1 or > 3) errors.Add($"{path}: severity has to be 1, 2, or 3, not {spec.Severity}");
 
             IRule? tree = BuildNode(spec.Tree, path + ".tree", errors);
 
@@ -79,7 +79,7 @@ public sealed class RuleTreeBuilder
         bool isAnd = spec.Type == AndRule.RuleType;
         bool known = isAnd || spec.Type == OrRule.RuleType;
 
-        if (!known) errors.Add($"{path}: unknown group type '{spec.Type}, expected AND or OR");
+        if (!known) errors.Add($"{path}: unknown group type '{spec.Type}', expected AND or OR");
 
         if (spec.Children is null || spec.Children.Count == 0)
         {
@@ -108,7 +108,7 @@ public sealed class RuleTreeBuilder
     {
         if (spec.Type is null || !creators.TryGetValue(spec.Type, out LeafRuleCreator? creator))
         {
-            errors.Add($"{path}: unknown leaf type '{spec.Type}");
+            errors.Add($"{path}: unknown leaf type '{spec.Type}'");
 
             return null;
         }

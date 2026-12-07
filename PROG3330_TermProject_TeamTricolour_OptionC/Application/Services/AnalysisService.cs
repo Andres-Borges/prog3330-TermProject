@@ -1,4 +1,3 @@
-using Cca.Application.Services;
 using Cca.Domain.Analysis;
 using Cca.Domain.Configuration;
 using Cca.Domain.Findings;
@@ -8,6 +7,8 @@ using Cca.Domain.Rules;
 // Created by Aden Hirdes on 2026-12-03
 
 // TODO: Write docu comments
+
+namespace Cca.Application.Services;
 
 public sealed class AnalysisService
 {
@@ -94,7 +95,7 @@ public sealed class AnalysisService
 
         string explanation = $"{root.Id} matched for {group.GroupKey}: " + string.Join("; ", matched);
 
-        return new Finding($"{root.Id} | {group.GroupKey}", root.Id, group.GroupKey, evaluationTimeUtc, root.Severity, priorityScore, group.AffectedCount, explanation, group.SupportingRecordIds);
+        return new Finding($"{root.Id}|{group.GroupKey}", root.Id, group.GroupKey, evaluationTimeUtc, root.Severity, priorityScore, group.AffectedCount, explanation, group.SupportingRecordIds);
     }
 
     private static void CollectMatchedLeaves(RuleResult result, List<string> into)

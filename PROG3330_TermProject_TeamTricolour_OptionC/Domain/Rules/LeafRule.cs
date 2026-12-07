@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Numerics;
 using Cca.Domain.Analysis;
 
 // Created by Aden Hirdes on 2026-12-02
@@ -56,5 +55,5 @@ public abstract class LeafRule : IRule
 
     protected static string Percent(double fraction) => (fraction * 100).ToString("+0.#;-0.#;0", CultureInfo.InvariantCulture) + "%";
 
-    protected static string Points(double difference) => (difference * 100).ToString("+0.#;-0.#;0", CultureInfo.InvariantCulture) + "points";
+    protected static string Points(double difference) => (difference * 100).ToString("+0.#;-0.#;0", CultureInfo.InvariantCulture) + " points";
 }
