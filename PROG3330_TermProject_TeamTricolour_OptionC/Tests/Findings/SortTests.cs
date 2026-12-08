@@ -4,7 +4,7 @@ using Cca.Tests.Support;
 using System.Text.Json;
 
 // Sort Tests
-// Created by Aden Hirdes on 2026-12-05
+// Created by Aden Hirdes on 2026-12-07
 //
 // Tests for the two sorters, the rankings, and FindingsArray(SORT01 to SORT10).
 // TODO: Write docu comments

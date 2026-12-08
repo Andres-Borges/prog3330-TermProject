@@ -9,7 +9,7 @@ using Cca.Tests.Runner;
 using Cca.Tests.Support;
 using System.Text.Json;
 
-// Created by Aden Hirdes on 2026-12-05
+// Created by Aden Hirdes on 2026-12-07
 //
 // Tests for the composite rules, the creators and the tree builder (RULE01 to RULE12)
 // TODO: Write docu comments
