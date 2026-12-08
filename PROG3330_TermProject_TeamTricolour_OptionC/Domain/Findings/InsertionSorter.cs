@@ -8,20 +8,21 @@ public sealed class InsertionSorter : FindingSorter
 {
     public override string Name => "Insertion sort";
 
-    protected override void SortRange(Finding[] items, int count, IComparer<Finding> comparer)
+    protected override void SortRange(Finding[] items, int count, Counter counter)
     {
         for (int i = 1; i < count; i++)
         {
             Finding current = items[i];
             int j = i - 1;
 
-            while (j >= 0 && comparer.Compare(items[j], current) > 0)
+            while (j >= 0 && counter.Compare(items[j], current) > 0)
             {
-                items[j + 1] = items[j];
+                counter.Move(items, j + 1, items[j]);
                 j--;
             }
 
-            items[j + 1] = current;
+            // Already in place, so nothing moved
+            if (j + 1 != i) counter.Move(items, j + 1, current);
         }
     }
 }

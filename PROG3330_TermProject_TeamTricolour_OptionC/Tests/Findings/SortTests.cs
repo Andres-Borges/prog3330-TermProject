@@ -20,11 +20,11 @@ public static class SortTests
         new("SORT02", "findings_{n}_sorted.json ends up in the expected order, in both modes", () => FileMatchesExpectedOrder("sorted")),
         new("SORT03", "findings_{n}_reversed.json ends up in the expected order, in both modes", () => FileMatchesExpectedOrder("reversed")),
         new("SORT04", "findings_{n}_shuffled.json at 100, 1,000 and 10,000 matches expected_order_{n}.json", () => FileMatchesExpectedOrder("shuffled")),
-        new("SORT05", "with lots of ties, both algorithms give exactly the same array", Sort05TiesSameArray),
+        new("SORT05", "with lots of ties, both algorithms give exactly the same array, and rankings must end with the tie-breakers", Sort05TiesSameArray),
         new("SORT06", "nothing gets lost: same count and same IDs before and after", Sort06NothingLost),
-        new("SORT07", "the template method rejects bad arguments, and 0 or 1 items make no comparisons", Sort07TemplateChecks),
+        new("SORT07", "the template method rejects bad arguments, reports comparisons and moves, and 0 or 1 items cost nothing", Sort07TemplateChecks),
         new("SORT08", "updates.json: the append and the priority update each end up first", Sort08Updates),
-        new("SORT09", "FindingsArray stays sorted after every public operation, including a ranking change", Sort09ArrayStaysSorted),
+        new("SORT09", "FindingsArray stays sorted after every public operation, and each one uses the right sorter", Sort09ArrayStaysSorted),
         new("SORT10", "the FindingSorter contract holds for both sorters", Sort10Contract)
     ];
 
@@ -35,13 +35,13 @@ public static class SortTests
 
         foreach (FindingSorter sorter in Sorters())
         {
-            Check.Equal(0L, sorter.Sort([], 0, ranking), $"{sorter.Name} comparisons on an empty array");
+            Check.Equal(0L, sorter.Sort([], 0, ranking).Comparisons, $"{sorter.Name} comparisons on an empty array");
 
             Finding[] one = [only];
-            Check.Equal(0L, sorter.Sort(one, 1, ranking), $"{sorter.Name} comparisons on one item");
+            Check.Equal(0L, sorter.Sort(one, 1, ranking).Comparisons, $"{sorter.Name} comparisons on one item");
             Check.True(ReferenceEquals(only, one[0]), $"{sorter.Name} should leave a single item where it is");
 
-            var array = new FindingsArray(sorter, ranking);
+            var array = new FindingsArray(sorter, new InsertionSorter(), ranking);
             array.ReplaceAll([]);
             Check.Equal(0, array.Count, $"{sorter.Name} FindingsArray count after an empty ReplaceAll");
         }
@@ -64,7 +64,7 @@ public static class SortTests
                 foreach (FindingSorter sorter in Sorters())
                 {
                     Finding[] items = [.. original];
-                    long comparisons = sorter.Sort(items, items.Length, DomainData.RankingModes[mode]);
+                    long comparisons = sorter.Sort(items, items.Length, DomainData.RankingModes[mode]).Comparisons;
 
                     Check.SequenceEqual(want, DomainData.Ids(items), $"{sorter.Name}, {mode} mode, {file}");
                     Check.True(comparisons >= n - 1, $"{sorter.Name} should compare at least n - 1 times, got {comparisons}");
@@ -97,6 +97,14 @@ public static class SortTests
                 }
             }
         }
+
+        // The tie-breakers are what make both agree, so a ranking without them is refused
+        Check.Throws<ArgumentException>(() => FindingRanking.FromKeys(["severity DESC", "id ORDINAL ASC"]), "a ranking with no timestamp");
+        Check.Throws<ArgumentException>(() => FindingRanking.FromKeys(["timestampUtc DESC", "severity DESC", "id ORDINAL ASC"]), "a ranking with the timestamp too early");
+        Check.Throws<ArgumentException>(() => FindingRanking.FromKeys(["severity DESC", "timestampUtc DESC"]), "a ranking that doesn't end with id");
+        Check.Throws<ArgumentException>(() => FindingRanking.FromKeys(["severity DESC", "timestampUtc DESC", "id DESC"]), "id without ORDINAL ASC");
+        Check.Throws<ArgumentException>(() => FindingRanking.FromKeys(["severity DESC", "timestampUtc DESC", "id ORDINAL DESC"]), "id ORDINAL DESC");
+        Check.Throws<ArgumentException>(() => FindingRanking.FromKeys(["severity ORDINAL DESC", "timestampUtc DESC", "id ORDINAL ASC"]), "ORDINAL on a key that isn't id");
     }
 
     private static void Sort06NothingLost()
@@ -145,16 +153,20 @@ public static class SortTests
 
             // 0 or 1 items, already sorted so the comparer never is called
             var counter = new CallCounter(ranking);
-            Check.Equal(0L, sorter.Sort([.. items], 0, counter), $"{name} comparisons for a count of 0");
-            Check.Equal(0L, sorter.Sort([.. items], 1, counter), $"{name} comparisons for a count of 1");
+            SortResult none = sorter.Sort([.. items], 0, counter);
+            SortResult single = sorter.Sort([.. items], 1, counter);
+            Check.Equal(0L, none.Comparisons + single.Comparisons, $"{name} comparisons for counts of 0 and 1");
+            Check.Equal(0L, none.Moves + single.Moves, $"{name} moves for counts of 0 and 1");
             Check.Equal(0L, counter.Calls, $"{name} comparer calls for counts of 0 and 1");
-
 
             // With 2 or more it reports real comparisons and never more than the comparer actually took in
             var counted = new CallCounter(ranking);
-            long reported = sorter.Sort([.. items], items.Length, counted);
-            Check.True(reported > 0, $"{name} should report its comparisons");
-            Check.True(reported <= counted.Calls, $"{name} reported {reported} comparisons but the comparer only saw {counted.Calls}");
+            SortResult result = sorter.Sort([.. items], items.Length, counted);
+            Check.Equal(name, result.Algorithm, $"{name} should put its name on the result");
+            Check.Equal(items.Length, result.Count, $"{name} items sorted");
+            Check.True(result.Comparisons > 0, $"{name} should report its comparisons");
+            Check.True(result.Comparisons <= counted.Calls, $"{name} reported {result.Comparisons} comparisons but the comparer only saw {counted.Calls}");
+            Check.True(result.Moves > 0, $"{name} should report its moves on a shuffled array");
         }
     }
 
@@ -169,7 +181,7 @@ public static class SortTests
         foreach (FindingSorter sorter in Sorters())
         {
             string name = sorter.Name;
-            var array = new FindingsArray(sorter, ranking);
+            var array = new FindingsArray(sorter, new InsertionSorter(), ranking);
             array.ReplaceAll(DomainData.ReadFindings("findings_100_sorted.json"));
             Check.Sorted(Items(array), ranking, $"{name}: findings_100_sorted.json after ReplaceAll", f => f.Id);
  
@@ -199,13 +211,16 @@ public static class SortTests
         FindingRanking impact = DomainData.RankingModes["impact"];
         int total = findings.Length;
  
-        var array = new FindingsArray(new MergeSorter(), severity);
- 
+        var merge = new MergeSorter();
+        var insertion = new InsertionSorter();
+        var array = new FindingsArray(merge, insertion, severity);
+
         array.ReplaceAll(findings);
         CheckArray(array, total, "after ReplaceAll");
- 
+        Check.Equal(merge.Name, array.LastSort?.Algorithm, "ReplaceAll is a bulk rebuild, so merge sort");
+
         // The 16 starting slots get outgrown one Add at a time
-        var small = new FindingsArray(new InsertionSorter(), severity);
+        var small = new FindingsArray(merge, insertion, severity);
         
         for (int i = 0; i < 40; i++)
             small.Add(findings[i]);
@@ -215,7 +230,8 @@ public static class SortTests
         var extra = new Finding("finding-extra", "benchmark", "entity-extra", findings[0].TimestampUtc, severity: 1, priorityScore: 0, affectedCount: 0, explanation: "extra", supportingRecordIds: [1]);
         array.Add(extra);
         CheckArray(array, total + 1, "after Add");
- 
+        Check.Equal(insertion.Name, array.LastSort?.Algorithm, "Add puts one into a sorted array, so insertion sort");
+
         // A duplicate ID is refused and nothing changes
         Check.Throws<ArgumentException>(() => array.Add(findings[5]), "adding a finding that's already there");
         CheckArray(array, total + 1, "after a refused Add");
@@ -223,6 +239,7 @@ public static class SortTests
         Check.True(array.UpdatePriority(findings[10].Id, 3, 1_000), "UpdatePriority should find an existing ID");
         CheckArray(array, total + 1, "after UpdatePriority");
         Check.Equal(findings[10].Id, Items(array)[0].Id, "the boosted finding should be first");
+        Check.Equal(insertion.Name, array.LastSort?.Algorithm, "UpdatePriority moves one finding, so insertion sort");
  
         Check.False(array.UpdatePriority("no-such-finding", 3, 1), "UpdatePriority on a missing ID");
         CheckArray(array, total + 1, "after a missed UpdatePriority");
@@ -236,18 +253,23 @@ public static class SortTests
         Check.Equal(inGroup, array.RemoveGroup(group), $"findings removed for {group}");
         CheckArray(array, total + 1 - inGroup, "after RemoveGroup");
  
-        // Changing the ranking re-sorts everything under the new one
+        // Changing the ranking re-sorts everything under the new one, with the picked sorter
         array.SetRanking(impact);
         Check.True(ReferenceEquals(impact, array.Ranking), "the new ranking should be in use");
         CheckArray(array, total + 1 - inGroup, "after SetRanking(impact)");
- 
-        // Changing the sorter on its own doesn't move anything, and the next ReplaceAll uses it
+        Check.Equal(merge.Name, array.LastSort?.Algorithm, "SetRanking re-sorts with the picked sorter");
+
+        // Changing the sorter re-sorts with it straight away, and the order stays the same
         List<string> beforeSorterChange = DomainData.Ids(array);
-        array.SetSorter(new InsertionSorter());
+        array.SetSorter(insertion);
+        Check.True(ReferenceEquals(insertion, array.Sorter), "the picked sorter should be in use");
+        Check.Equal(insertion.Name, array.LastSort?.Algorithm, "SetSorter re-sorts with the picked sorter");
         Check.SequenceEqual(beforeSorterChange, DomainData.Ids(array), "order after SetSorter");
- 
+
+        // Bulk rebuilds stay on merge sort, whatever got picked
         array.ReplaceAll(findings);
-        CheckArray(array, total, "after ReplaceAll with the new sorter");
+        CheckArray(array, total, "after ReplaceAll with insertion picked");
+        Check.Equal(merge.Name, array.LastSort?.Algorithm, "ReplaceAll with insertion picked");
  
         // Changing the array mid-loop is caught instead of giving a half-old, half-new list
         Check.Throws<InvalidOperationException>(() =>
@@ -281,7 +303,7 @@ public static class SortTests
                 {
                     Finding[] original = RandomFindings(random, random.Next(2, 60));
                     Finding[] items = [.. original];
-                    long comparisons = sorter.Sort(items, items.Length, ranking);
+                    long comparisons = sorter.Sort(items, items.Length, ranking).Comparisons;
                     string what = $"{sorter.Name}, {mode}, round {round}";
                     long n = items.Length;
  

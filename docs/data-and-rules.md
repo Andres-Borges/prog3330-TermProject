@@ -151,8 +151,8 @@ Any failure here aborts the load. The config has 16 required keys, and 7 of them
 **Ranking modes**
 
 - Every key is a known field (`severity`, `priorityScore`, `affectedCount`, `timestampUtc`, `id`).
-- Every direction is known: `ASC`, `DESC`, or `ORDINAL ASC` for `id`.
-- The last key is `id ORDINAL ASC`, so there are never any ties.
+- Every direction is `ASC` or `DESC`. The one exception is `id`, which is always written `id ORDINAL ASC`.
+- The last two keys are `timestampUtc` (either direction) and then `id ORDINAL ASC`. The assignment wants every mode to end with those tie-breakers, and since IDs are unique there are never any ties.
 
 Cycles can't happen: JSON is a tree, and `AndRule`/`OrRule` only get children through their constructor. Thresholds don't have to match the supplied values.
 

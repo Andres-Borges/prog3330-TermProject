@@ -8,23 +8,31 @@ namespace Cca.Domain.Findings;
 
 public sealed class FindingsArray : IFindingsView
 {
-    private readonly FindingSorter oneAtATime = new InsertionSorter();
+    // Merge sort for bulk rebuilds, insertion sort for adding one to an already sorted array
+    private readonly FindingSorter bulk;
+    private readonly FindingSorter oneAtATime;
     private Finding[] items = new Finding[16];
     private int count;
     private int version;
 
+    // The algorithm the user picked, used when the sorter or ranking changes
     public FindingSorter Sorter { get; private set; }
 
     public FindingRanking Ranking { get; private set; }
 
+    public SortResult? LastSort { get; private set; }
+
     public int Count => count;
 
-    public FindingsArray(FindingSorter sorter, FindingRanking ranking)
+    public FindingsArray(FindingSorter bulkSorter, FindingSorter insertSorter, FindingRanking ranking)
     {
-        ArgumentNullException.ThrowIfNull(sorter);
+        ArgumentNullException.ThrowIfNull(bulkSorter);
+        ArgumentNullException.ThrowIfNull(insertSorter);
         ArgumentNullException.ThrowIfNull(ranking);
 
-        Sorter = sorter;
+        bulk = bulkSorter;
+        oneAtATime = insertSorter;
+        Sorter = bulkSorter;
         Ranking = ranking;
     }
 
@@ -47,7 +55,7 @@ public sealed class FindingsArray : IFindingsView
             fresh[added++] = finding;
         }
 
-        Sorter.Sort(fresh, added, Ranking);
+        LastSort = bulk.Sort(fresh, added, Ranking);
         items = fresh;
         count = added;
         version++;
@@ -62,7 +70,7 @@ public sealed class FindingsArray : IFindingsView
         if (count == items.Length) Array.Resize(ref items, items.Length * 2);
         items[count++] = finding;
 
-        oneAtATime.Sort(items, count, Ranking);
+        LastSort = oneAtATime.Sort(items, count, Ranking);
         version++;
     }
 
@@ -71,7 +79,7 @@ public sealed class FindingsArray : IFindingsView
         ArgumentNullException.ThrowIfNull(groupKey);
 
         int kept = 0;
-        
+
         for (int i = 0; i < count; i++)
         {
             if (!string.Equals(items[i].EntityId, groupKey, StringComparison.Ordinal)) items[kept++] = items[i];
@@ -82,7 +90,7 @@ public sealed class FindingsArray : IFindingsView
         count = kept;
 
         if (removed > 0) version++;
-        
+
         return removed;
     }
 
@@ -94,7 +102,7 @@ public sealed class FindingsArray : IFindingsView
         if (index < 0) return false;
 
         items[index] = items[index].WithRanking(severity, priorityScore);
-        oneAtATime.Sort(items, count, Ranking);
+        LastSort = oneAtATime.Sort(items, count, Ranking);
         version++;
 
         return true;
@@ -105,14 +113,18 @@ public sealed class FindingsArray : IFindingsView
         ArgumentNullException.ThrowIfNull(ranking);
 
         Ranking = ranking;
-        Sorter.Sort(items, count, Ranking);
+        LastSort = Sorter.Sort(items, count, Ranking);
         version++;
     }
 
     public void SetSorter(FindingSorter sorter)
     {
         ArgumentNullException.ThrowIfNull(sorter);
+
+        // Same ranking so the order won't change, but the user should see the picked algorithm run
         Sorter = sorter;
+        LastSort = Sorter.Sort(items, count, Ranking);
+        version++;
     }
 
     public IEnumerator<Finding> GetEnumerator()
@@ -122,7 +134,7 @@ public sealed class FindingsArray : IFindingsView
         for (int i = 0; i < count; i++)
         {
             if (version != expected) throw new InvalidOperationException("The findings changed during the loop.");
-            
+
             yield return items[i];
         }
     }

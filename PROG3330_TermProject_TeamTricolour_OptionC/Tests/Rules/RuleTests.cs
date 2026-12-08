@@ -216,7 +216,7 @@ public static class RuleTests
         ExpectError(built.Errors, "OR has no children");
  
         // Real invalid_configuration.json fails to load because of its empty AND
-        LoadResult result = AppComposer.CreateDatasetService(new Workspace()).Load(TestData.Fixture("invalid_configuration.json"));
+        LoadResult result = AppComposer.CreateDatasetService(AppComposer.CreateWorkspace()).Load(TestData.Fixture("invalid_configuration.json"));
         Check.False(result.Succeeded, "invalid_configuration.json should not load");
         Check.Equal(ImportFailure.InvalidConfiguration, result.Failure, "failure kind");
         ExpectError(result.Errors, "ruleTrees[0].tree: AND has no children");

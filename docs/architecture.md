@@ -161,7 +161,7 @@ classDiagram
     +AnalysisWindow Current
     +int RoundingDecimalPlaces
     +RuleRoot[] Roots
-    +RankingMode[] RankingModes
+    +IReadOnlyDictionary~string, FindingRanking~ RankingModes
   }
   class AnalysisWindow {
     +DateTime StartUtc
@@ -263,7 +263,7 @@ We have to write three data structures ourselves (the record list with its itera
 
 <!-- TODO: Finish this section -->
 
-### Template Method(?)
+### Template Method
 
 <!-- TODO: Finish this section -->
 

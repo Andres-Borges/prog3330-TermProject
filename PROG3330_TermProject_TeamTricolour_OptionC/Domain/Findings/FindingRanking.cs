@@ -20,21 +20,24 @@ public sealed class FindingRanking : IComparer<Finding>
         ArgumentNullException.ThrowIfNull(keys);
 
         var parsed = new (string, bool)[keys.Count];
-        bool hasTimestamp = false;
-        
+
         for (int i = 0; i < keys.Count; i++)
         {
             string[] parts = (keys[i] ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
             string field = parts.Length > 0 ? parts[0] : "";
-            bool ordinal = parts.Length == 3 && field == "id" && parts[1] == "ORDINAL";
 
-            if (!IsField(field) || !(parts.Length == 2 || ordinal) || !IsDirection(parts[^1])) throw new ArgumentException($"Can't read ranking key '{keys[i]}'.", nameof(keys));
+            // id always compares ordinally, so it's only ever written one way
+            bool valid = field == "id"
+                ? parts is [_, "ORDINAL", "ASC"]
+                : parts.Length == 2 && IsField(field) && IsDirection(parts[1]);
+
+            if (!valid) throw new ArgumentException($"Can't read ranking key '{keys[i]}'.", nameof(keys));
 
             parsed[i] = (field, parts[^1] == "DESC");
-            hasTimestamp |= field == "timestampUtc";
         }
 
-        if (!hasTimestamp || parsed.Length == 0 || parsed[^1].Item1 != "id") throw new ArgumentException("A ranking has to include timestampUtc and end with id.", nameof(keys));
+        // Every mode has to end with the timestamp then ID tie-breakers, so both sorters agree
+        if (parsed.Length < 2 || parsed[^2].Item1 != "timestampUtc" || parsed[^1].Item1 != "id") throw new ArgumentException("A ranking has to end with timestampUtc and then id ORDINAL ASC.", nameof(keys));
 
         return new FindingRanking(parsed, [.. keys]);
     }

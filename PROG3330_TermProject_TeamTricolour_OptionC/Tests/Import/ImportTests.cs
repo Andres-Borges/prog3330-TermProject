@@ -1,5 +1,6 @@
 ﻿//++ **Import Tests**
 // Created by Andres Borges on 2026-12-04
+// Edited by Aden Hirdes on 2026-12-08
 //
 // Tests for the import and validation workstream.
 
@@ -303,7 +304,7 @@ public static class ImportTests
 
             var files = new InMemoryFiles();
             files.Add("case.json", TestData.ToRaw(dataset));
-            var service = new DatasetService(files, files, AppComposer.CreateRuleTreeBuilder(), new AnalysisService(), new Workspace());
+            var service = new DatasetService(files, files, AppComposer.CreateRuleTreeBuilder(), new AnalysisService(), AppComposer.CreateWorkspace());
 
             LoadResult result = service.Load("case.json");
 
@@ -319,7 +320,7 @@ public static class ImportTests
         var files = new InMemoryFiles();
         files.Add("memory/sample.json", TestData.ReadAsRaw(TestData.SamplePath));
 
-        var workspace = new Workspace();
+        var workspace = AppComposer.CreateWorkspace();
         var service = new DatasetService(files, files, AppComposer.CreateRuleTreeBuilder(), new AnalysisService(), workspace);
 
         LoadResult result = service.Load("memory/sample.json");
@@ -377,7 +378,7 @@ public static class ImportTests
     /// </summary>
     private static (DatasetService Service, Workspace Workspace) NewServices()
     {
-        var workspace = new Workspace();
+        var workspace = AppComposer.CreateWorkspace();
         return (AppComposer.CreateDatasetService(workspace), workspace);
     }
 

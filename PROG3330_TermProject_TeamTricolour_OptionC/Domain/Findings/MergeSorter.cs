@@ -8,30 +8,31 @@ public sealed class MergeSorter : FindingSorter
 {
     public override string Name => "Merge sort";
 
-    protected override void SortRange(Finding[] items, int count, IComparer<Finding> comparer)
+    protected override void SortRange(Finding[] items, int count, Counter counter)
     {
         var buffer = new Finding[count];
-        SortPart(items, buffer, 0, count, comparer);
+        SortPart(items, buffer, 0, count, counter);
     }
 
-    private static void SortPart(Finding[] items, Finding[] buffer, int start, int end, IComparer<Finding> comparer)
+    private static void SortPart(Finding[] items, Finding[] buffer, int start, int end, Counter counter)
     {
         if (end - start < 2) return;
 
         int middle = start + (end - start) / 2;
-        SortPart(items, buffer, start, middle, comparer);
-        SortPart(items, buffer, middle, end, comparer);
+        SortPart(items, buffer, start, middle, counter);
+        SortPart(items, buffer, middle, end, counter);
 
         int left = start, right = middle, next = start;
 
         while (left < middle && right < end)
-            buffer[next++] = comparer.Compare(items[right], items[left]) < 0
+            counter.Move(buffer, next++, counter.Compare(items[right], items[left]) < 0
                 ? items[right++]
-                : items[left++];
-        
-        while (left < middle) buffer[next++] = items[left++];
-        while (right < end) buffer[next++] = items[right++];
+                : items[left++]);
 
-        Array.Copy(buffer, start, items, start, end - start);
+        while (left < middle) counter.Move(buffer, next++, items[left++]);
+        while (right < end) counter.Move(buffer, next++, items[right++]);
+
+        // Copied back one at a time so the moves get counted
+        for (int i = start; i < end; i++) counter.Move(items, i, buffer[i]);
     }
 }

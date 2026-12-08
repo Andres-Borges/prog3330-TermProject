@@ -1,5 +1,6 @@
 ﻿//++ **Dataset Service**
 // Created by Andres Borges on 2026-12-04
+// Edited by Aden Hirdes on 2026-12-08
 //
 // This service is responsible for loading, appending, resetting and reloading datasets.
 
@@ -108,7 +109,10 @@ public sealed class DatasetService
 
         document.ForEachRecord((index, raw) => ImportRecord(index, raw, validator, store, report, changedGroups: null));
 
-        var findings = new FindingsArray(_workspace.Sorter, PickRanking(rankings));
+        var findings = new FindingsArray(_workspace.BulkSorter, _workspace.InsertSorter, PickRanking(rankings));
+
+        // Keeps the user's pick across loads, there's nothing to sort yet
+        findings.SetSorter(_workspace.Sorter);
         AnalysisResult analysis = _analysis.Analyze(store.Records, configuration, envelope.EvaluationTimeUtc, findings);
 
         var identity = new DatasetIdentity(

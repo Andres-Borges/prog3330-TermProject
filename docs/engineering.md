@@ -93,11 +93,11 @@ AVL01-AVL04 use hand-picked keys because the scale files can't cover the rotatio
 | SORT02 | `findings_{n}_sorted.json` ends up in the expected order, in both modes |
 | SORT03 | `findings_{n}_reversed.json` ends up in the expected order. This is insertion sort's worst case (about 50 million comparisons at 10,000), so it's slow but fine |
 | SORT04 | `findings_{n}_shuffled.json` at 100, 1,000 and 10,000 matches `expected_order_{n}.json`, in both modes |
-| SORT05 | The 10,000 findings with lots of ties: both algorithms give exactly the same array |
+| SORT05 | The 10,000 findings with lots of ties: both algorithms give exactly the same array. A ranking that doesn't end with `timestampUtc` then `id ORDINAL ASC` gets refused |
 | SORT06 | Nothing gets lost: same count and same IDs before and after |
-| SORT07 | The template method's checks: a null array, a null comparer, a negative count or a count past the end all throw. A count of 0 or 1 makes no comparisons |
+| SORT07 | The template method's checks: a null array, a null comparer, a negative count or a count past the end all throw. A count of 0 or 1 makes no comparisons or moves, and a real sort reports its algorithm, count, comparisons and moves |
 | SORT08 | `updates.json` on `findings_100_sorted.json`: after the append, `finding-new` is first. After the priority update, `finding-00001` is first. Sorted after each one |
-| SORT09 | The array is still sorted after every public `FindingsArray` operation, including a ranking change |
+| SORT09 | The array is still sorted after every public `FindingsArray` operation, including a ranking change. Rebuilds use merge sort, adds and priority updates use insertion sort, and changing the sorter or ranking re-sorts with the picked one |
 | SORT10 | The `FindingSorter` contract suite, run on both sorters |
 
 **Domain and import.** The assignment wants: a normal test and an edge or failure test for each of C1-C4, baseline and denominator cases, rejected records, rolling back a bad file, duplicates, and paths with spaces.

@@ -15,7 +15,7 @@ using System.Text.Json;
 // Domain Tests
 // Created by Aden Hirdes on 2026-12-07
 //
-// Tests for the four domain calculations, C1 to C4 (DOM01 to DOM08)
+// Tests for the four domain calculations (DOM01 to DOM08)
 // TODO: Write docu comments
 
 namespace Cca.Tests.Domain;

@@ -22,7 +22,7 @@ public static class DomainData
 
     public static Session Load(string path)
     {
-        var workspace = new Workspace();
+        var workspace = AppComposer.CreateWorkspace();
         LoadResult result = AppComposer.CreateDatasetService(workspace).Load(path);
 
         Check.True(result.Succeeded, $"{Path.GetFileName(path)} should load: {result.Message}");
@@ -33,7 +33,7 @@ public static class DomainData
 
     public static Session LoadEmpty() => Load(TestData.Fixture("empty.json"));
 
-    public static FindingsArray NewFindings(Session session, string mode, FindingSorter? sorter = null) => new(sorter ?? new MergeSorter(), session.Configuration.RankingModes[mode]);
+    public static FindingsArray NewFindings(Session session, string mode, FindingSorter? sorter = null) => new(sorter ?? new MergeSorter(), new InsertionSorter(), session.Configuration.RankingModes[mode]);
 
     public static JsonElement ReadJson(string path)
     {

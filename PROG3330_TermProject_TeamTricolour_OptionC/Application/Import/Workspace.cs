@@ -1,5 +1,6 @@
 ﻿//++ **Workspace**
 // Created by Andres Borges on 2026-12-04
+// Edited by Aden Hirdes on 2026-12-08
 //
 // This class holds the active session and the user's sorting and ranking choices.
 
@@ -31,10 +32,24 @@ public sealed class Workspace
     public bool HasDataset => Active is not null;
 
     /// <summary>
-    /// The sorting algorithm for bulk sorts.
+    /// The sorting algorithm for bulk rebuilds, like the analysis after every load.
     /// </summary>
-    /// <remarks>Merge sort by default.</remarks>
-    public FindingSorter Sorter { get; private set; } = new MergeSorter();
+    /// <remarks>Merge sort, wired in the composition root.</remarks>
+    public FindingSorter BulkSorter { get; }
+
+    /// <summary>
+    /// The sorting algorithm for adding one finding to an already sorted array, like an append or a priority update.
+    /// </summary>
+    /// <remarks>Insertion sort, wired in the composition root.</remarks>
+    public FindingSorter InsertSorter { get; }
+
+    /// <summary>
+    /// The sorting algorithm the user picked.
+    /// </summary>
+    /// <remarks>
+    /// Starts as <see cref="BulkSorter"/>. It's used to re-sort the findings when the user changes the algorithm or the ranking mode.
+    /// </remarks>
+    public FindingSorter Sorter { get; private set; }
 
     /// <summary>
     /// The ranking mode the user picked.
@@ -43,6 +58,25 @@ public sealed class Workspace
     /// <see langword="null"/> to use the dataset's first mode.
     /// </remarks>
     public string? RankingMode { get; private set; }
+
+    #endregion
+
+    #region Constructors...
+
+    /// <summary>
+    /// Creates an empty workspace with no dataset loaded.
+    /// </summary>
+    /// <param name="bulkSorter">The sorting algorithm for bulk rebuilds.</param>
+    /// <param name="insertSorter">The sorting algorithm for adding one finding at a time.</param>
+    public Workspace(FindingSorter bulkSorter, FindingSorter insertSorter)
+    {
+        ArgumentNullException.ThrowIfNull(bulkSorter);
+        ArgumentNullException.ThrowIfNull(insertSorter);
+
+        BulkSorter = bulkSorter;
+        InsertSorter = insertSorter;
+        Sorter = bulkSorter;
+    }
 
     #endregion
 
@@ -67,9 +101,9 @@ public sealed class Workspace
     internal void Clear() => Active = null;
 
     /// <summary>
-    /// Selectes the sorting algorithm, and applyies it to the active findings.
+    /// Selects the sorting algorithm, and re-sorts the active findings with it.
     /// </summary>
-    /// <param name="sorter">The sorting algoright to select.</param>
+    /// <param name="sorter">The sorting algorithm to select.</param>
     public void SelectSorter(FindingSorter sorter)
     {
         ArgumentNullException.ThrowIfNull(sorter);
