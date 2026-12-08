@@ -2,6 +2,9 @@
   <Folder Name="/Application/">
     <Project Path="Application/Cca.Application.csproj" />
   </Folder>
+  <Folder Name="/Cli/">
+    <Project Path="Cli/Cca.Cli.csproj" />
+  </Folder>
   <Folder Name="/Domain/">
     <Project Path="Domain/Cca.Domain.csproj" />
   </Folder>
