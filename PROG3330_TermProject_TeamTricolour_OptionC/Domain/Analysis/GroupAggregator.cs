@@ -1,12 +1,11 @@
-using Cca.Domain.Analysis;
 using Cca.Domain.Configuration;
 using Cca.Domain.Records;
 
 // Created by Aden Hirdes on 2026-12-03
 
 // TODO: Write docu comments
-// Note: This is going to need some stuff (specifically AnalysisWindow from Andres) before it compiles, I wrote it based on the documentation.
-// Comment out if trying to test.
+
+namespace Cca.Domain.Analysis;
 
 public static class GroupAggregator
 {

@@ -19,5 +19,5 @@ public sealed class MinimumSampleRule : LeafRule
 
     protected override string Explain(double? value) => value is null
         ? $"{Metric} is missing, so there is not enough data."
-        : $"{Metric} = {Format(value.Value)}, needs {Operator.ToSymbol()} {Format(Threshold)} reuquired to have enough data.";
+        : $"{Metric} = {Format(value.Value)}, needs {Operator.ToSymbol()} {Format(Threshold)} required to have enough data.";
 }
