@@ -11,6 +11,8 @@ using Cca.Domain.Findings;
 using Cca.Infrastructure.Composition;
 using Cca.Tests;
 using Cca.Tests.Runner;
+using System.Globalization;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Cca.Cli;
 
@@ -29,6 +31,26 @@ public sealed class ConsoleApp
     private readonly Workspace _workspace;
     private readonly DatasetService _datasets;
     private readonly AppSettings _settings;
+
+    /// <summary>
+    /// List of all use cases, with a short name.
+    /// </summary>
+    private static readonly (string Id, string Name)[] UseCases =
+    [
+        ("UC02", "Validate records (import report)"),
+        ("UC03", "Traverse records"),
+        ("UC04", "Find a record by ID"),
+        ("UC05", "Show and evaluate a rule"),
+        ("C1", "Calculate content metrics"),
+        ("C2", "Detect changes"),
+        ("C3", "Compare content groups"),
+        ("C4", "Prioritize review"),
+        ("C-ALL", "Run C1 to C4 in order (UC06)"),
+        ("UC07", "Sort findings"),
+        ("UC08", "Append records"),
+        ("UC09", "Export a findings report"),
+        ("UC10", "Reset or reload"),
+    ];
 
     /// <summary>
     /// The valid menu choices.
@@ -140,6 +162,9 @@ public sealed class ConsoleApp
             case "1":
                 LoadDataset();
                 break;
+            case "2":
+                RunOneUseCase();
+                break;
             case "4":
                 RunAllTests();
                 break;
@@ -239,6 +264,153 @@ public sealed class ConsoleApp
         }
     }
 
+    /// <summary>
+    /// Prompts the user to pick one user case, and runs it.
+    /// </summary>
+    private void RunOneUseCase()
+    {
+        string[] ids = new string[UseCases.Length];
+        string[] names = new string[UseCases.Length];
+        for (int i = 0; i < UseCases.Length; i++)
+        {
+            ids[i] = UseCases[i].Id;
+            names[i] = UseCases[i].Name;
+        }
+
+        string? id = PromptChoice("Use cases", ids, names, numbered: false); // We want the name, and not a number
+        if (id is null)
+            return;
+
+        RunUseCase(id);
+    }
+
+    /// <summary>
+    /// Runs one use case by its ID.
+    /// </summary>
+    /// <param name="id">The use case ID to run.</param>
+    private void RunUseCase(string id)
+    {
+        switch (id)
+        {
+            case "UC02":
+                ShowImportReport();
+                break;
+            case "UC03":
+                TraverseRecords();
+                break;
+            case "UC04":
+                FindRecordById();
+                break;
+            case "UC05":
+                ShowAndEvaluateRule();
+                break;
+            case "UC10":
+                ResetOrReload();
+                break;
+            default:
+                _output.WriteLine($"{id} isn't available yet.");
+                break;
+        }
+    }
+
+    #region Use Case Methods...
+
+    /// <summary>
+    /// Shows the improt report, with every rejection's location and reasons.
+    /// </summary>
+    private void ShowImportReport()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        DataPresenter.PrintImportReport(session, _output);
+    }
+
+    /// <summary>
+    /// Traverses the records through the custom iterator, in file order.
+    /// </summary>
+    private void TraverseRecords()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        DataPresenter.PrintTraversal(session.Store.Records, _output);
+    }
+
+    /// <summary>
+    /// Finds a record by ID through the AVL index.
+    /// </summary>
+    /// <remarks>
+    /// This method asks again if the ID is invalid.
+    /// </remarks>
+    private void FindRecordById()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        var lookup = new LookupService(session.Store.Index, session.Store.Records);
+
+        while (true)
+        {
+            string? input = Prompt("Record ID to find (or press Enter to go back)");
+            if (input is null || string.IsNullOrWhiteSpace(input))
+                return;
+
+            if (!TryParseId(input, out long id))
+            {
+                _output.WriteLine("IDs are whole numbers from 1 to 9223372036854775807.");
+                continue;
+            }
+
+            DataPresenter.PrintLookup(lookup.FindById(id), lookup.FindLinear(id), session.Store.Index.Height, _output);
+            return;
+        }
+    }
+
+    /// <summary>
+    /// Picks a rule and a group, then shows the tree and how each node evaluated.
+    /// </summary>
+    private void ShowAndEvaluateRule()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        if (session.Analysis.IsEmpty)
+        {
+            _output.WriteLine(AnalysisResult.EmptyMessage);
+            return;
+        }
+
+        var rootIds = new List<string>();
+        var rootNames = new List<string>();
+        foreach (var root in session.Configuration.Roots)
+        {
+            rootIds.Add(root.Id);
+            rootNames.Add($"severity {root.Severity}");
+        }
+
+        string? rootId = PromptChoice("Rules", rootIds, rootNames);
+        if (rootId is null)
+            return;
+
+        var groupKeys = new List<string>();
+        foreach (var group in session.Analysis.Groups)
+            groupKeys.Add(group.GroupKey);
+
+        string? groupKey = PromptChoice("Groups", groupKeys);
+        if (groupKey is null)
+            return;
+
+        InspectionResult result = new RuleInspector().Inspect(session.Configuration.Roots, session.Analysis.Groups, rootId, groupKey);
+        DataPresenter.PrintInspection(result, _output);
+    }
+
+    #endregion
+
     #endregion
 
     #region Helpers...
@@ -285,6 +457,85 @@ public sealed class ConsoleApp
         string? typed = Prompt($"Path to {what} (not in settings)");
         return string.IsNullOrWhiteSpace(typed) ? null : typed;
     }
+
+    /// <summary>
+    /// Makes sure that a dataset is loaded.
+    /// </summary>
+    /// <remarks>
+    /// If nothing is loaded, it loads the sample from settings, or asks the user for a path.
+    /// </remarks>
+    /// <returns>The active session, or <see langword="null"/> when nothing could be loaded.</returns>
+    private Session? EnsureDataset()
+    {
+        if (_workspace.Active is not null)
+            return _workspace.Active;
+
+        _output.WriteLine("No dataset is loaded, so this use case loads one first.");
+
+        string? path = PathFromSettingsOrPrompt("the sample dataset", _settings.SampleFile);
+        if (path is null)
+        {
+            _output.WriteLine("No path was given, so the use case was skipped.");
+            return null;
+        }
+
+        ImportPresenter.PrintLoad(_datasets.Load(path), _output);
+        return _workspace.Active;
+    }
+
+    /// <summary>
+    /// Prompts the user to select an option from a numbered list.
+    /// </summary>
+    /// <param name="title">The title that is displayed above the choices.</param>
+    /// <param name="choices">The available choices.</param>
+    /// <param name="descriptions">Optional set of descriptions that are displayed alongside each choice.</param>
+    /// <param name="numbered">Whether to display choices with numbers and accept numeric selection.</param>
+    /// <returns>The selected choice, or <see langword="null"/> if the user presses Enter or the input ends.</returns>
+    private string? PromptChoice(string title, IReadOnlyList<string> choices, IReadOnlyList<string>? descriptions = null, bool numbered = true)
+    {
+        _output.WriteLine($"{title}:");
+        for (int i = 0; i < choices.Count; i++)
+        {
+            string description = descriptions is null ? "" : $"  {descriptions[i]}";
+            string prefix = numbered ? $" {i + 1,2}  " : "  ";
+            _output.WriteLine($"{prefix}{choices[i]}{description}");
+        }
+
+        string prompt = numbered ? "Please choose a number or name (or press Enter to go back)" : "Please choose a name from the list (or press Enter to go back)";
+
+        while (true)
+        {
+            string? input = Prompt(prompt);
+            if (input is null || string.IsNullOrWhiteSpace(input))
+                return null;
+
+            string text = input.Trim();
+
+            if (numbered
+                && int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int number)
+                && number >= 1 && number <= choices.Count)
+            {
+                return choices[number - 1];
+            }
+
+            foreach (string choice in choices)
+                if (string.Equals(choice, text, StringComparison.OrdinalIgnoreCase))
+                    return choice;
+
+            _output.WriteLine(numbered
+                ? $"\"{text}\" isn't in the list. Type a number from 1 to {choices.Count}, or a name from the list."
+                : $"\"{text}\" isn't in the list. Type one of: {string.Join(", ", choices)}.");
+        }
+    }
+
+    /// <summary>
+    /// Attempts to parse the input as a positive ID.
+    /// </summary>
+    /// <param name="input">The input string to parse.</param>
+    /// <param name="id">The parsed ID, if successful.</param>
+    /// <returns><see langword="true"/> if the input is a valid positive ID; otherwise, <see langword="false"/>.</returns>
+    private static bool TryParseId(string input, out long id)
+    => long.TryParse(input.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out id) && id >= 1;
 
     #endregion
 
