@@ -95,6 +95,7 @@ public static class SettingsLoader
                 SortingFilePattern = Pack(file.Experiment?.SortingFilePattern),
                 ExpectedOrderPattern = Pack(file.Experiment?.ExpectedOrderPattern),
                 UpdatesFile = Pack(file.Experiment?.Updates),
+                MillionFile = Pack(file.Experiment?.MillionFile),
                 WarmupRuns = Math.Max(0, file.Experiment?.WarmupRuns ?? 1),
                 MeasuredRuns = Math.Max(1, file.Experiment?.MeasuredRuns ?? 3)
             },
@@ -167,6 +168,7 @@ public static class SettingsLoader
         public string? SortingFilePattern { get; set; }
         public string? ExpectedOrderPattern { get; set; }
         public string? Updates { get; set; }
+        public string? MillionFile { get; set; }
         public int? WarmupRuns { get; set; }
         public int? MeasuredRuns { get; set; }
     }

@@ -3,6 +3,7 @@
 //
 // This class handles the menu loop, the header and the menu items.
 
+using Cca.Application.Experiment;
 using Cca.Application.Import;
 using Cca.Application.Reports;
 using Cca.Application.Runner;
@@ -34,6 +35,7 @@ public sealed class ConsoleApp
     private readonly AppSettings _settings;
     private readonly ReportService _reports;
     private readonly UseCaseRunner _runner;
+    private readonly ExperimentService _experiment;
 
     /// <summary>
     /// List of all use cases, with a short name.
@@ -55,6 +57,7 @@ public sealed class ConsoleApp
         ("UC09", "Export a findings report"),
         ("UC10", "Reset or reload"),
         ("UC11", "Run all tests"),
+        ("UC12", "Run the scalability experiment"),
     ];
 
     /// <summary>
@@ -79,6 +82,7 @@ public sealed class ConsoleApp
         _datasets = AppComposer.CreateDatasetService(_workspace);
         _reports = AppComposer.CreateReportService();
         _runner = AppComposer.CreateUseCaseRunner();
+        _experiment = AppComposer.CreateExperimentService();
     }
 
     #endregion
@@ -297,17 +301,22 @@ public sealed class ConsoleApp
     }
 
     /// <summary>
-    /// Runs the performance comparison.
+    /// Runs the scalability experiment, prints it, and writes it to the experiment file from settings.
     /// </summary>
-    /// <remarks>
-    /// A placeholder until the experiment is built in step 8.
-    /// </remarks>
-    /// <returns><see langword="true"/> if the experiment ran without errors.</returns>
+    /// <returns><see langword="true"/> if every row ran and matched, and the file was written. Otherwise, <see langword="false"/>.</returns>
     private bool RunExperiment()
     {
-        //TODO
-        _output.WriteLine("The performance comparison is not available yet.");
-        return false;
+        _output.WriteLine("UC12  Run the scalability experiment (this may take a while)...");
+        ExperimentResult result = _experiment.Run(_settings);
+
+        _output.WriteLine();
+        DocumentPresenter.Print(result.Document, _output);
+        _output.WriteLine();
+
+        _output.WriteLine(result.Written.Succeeded ? $"The experiment was written to {result.Written.FullPath}" : $"The experiment couldn't be written: {result.Written.Error}");
+        _output.WriteLine(result.Problems == 0 ? "No problems. Everything succeeded." : $"{result.Problems} problem(s): look for rows marked missing, error or NO.");
+
+        return result.Succeeded;
     }
 
     /// <summary>
@@ -412,6 +421,9 @@ public sealed class ConsoleApp
                 break;
             case "UC11":
                 RunAllTests();
+                break;
+            case "UC12":
+                RunExperiment();
                 break;
             case "C1":
                 ShowMetrics();

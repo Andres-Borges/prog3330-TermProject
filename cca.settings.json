@@ -23,6 +23,7 @@
         "sortingFilePattern": "sorting/findings_{size}_shuffled.json",
         "expectedOrderPattern": "sorting/expected_order_{size}.json",
         "updates": "sorting/updates.json",
+        "millionFile": "data_1000000_shuffled.json",
         "warmupRuns": 1,
         "measuredRuns": 3
     },

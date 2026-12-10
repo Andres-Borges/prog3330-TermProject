@@ -12,9 +12,6 @@ using Cca.Infrastructure.Reports;
 
 namespace Cca.Infrastructure.Composition;
 
-/// <summary>
-/// Wires the import and validation workstream's concrete types.
-/// </summary>
 public static partial class AppComposer
 {
     #region Methods...

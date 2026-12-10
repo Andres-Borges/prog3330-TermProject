@@ -140,6 +140,14 @@ public sealed class ExperimentSettings
     public string? UpdatesFile { get; init; }
 
     /// <summary>
+    /// The one-million-record file.
+    /// </summary>
+    /// <remarks>
+    /// [Optional] If the file is missing, the test is skipped.
+    /// </remarks>
+    public string? MillionFile { get; init; }
+
+    /// <summary>
     /// Unmeasured runs before timing starts.
     /// </summary>
     public int WarmupRuns { get; init; } = 1;
