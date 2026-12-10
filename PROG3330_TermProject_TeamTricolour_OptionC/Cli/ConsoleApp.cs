@@ -90,7 +90,7 @@ public sealed class ConsoleApp
     /// <summary>
     /// Runs the menu, or one command if arguments are provided.
     /// </summary>
-    /// <param name="args"></param>
+    /// <param name="args">The command to run (<c>test</c>, <c>run-all</c> or <c>experiment</c>), or none for the menu.</param>
     /// <returns>The process exit code.</returns>
     public int Run(string[] args)
     {
@@ -101,8 +101,32 @@ public sealed class ConsoleApp
         foreach (string warning in _settings.Warnings)
             _output.WriteLine($"Warning: {warning}");
 
-        RunMenu();
-        return 0;
+        // If no command, run menu normally 
+        if (args.Length == 0)
+        {
+            RunMenu();
+            return 0;
+        }
+
+        if (args.Length > 1)
+            return Usage($"only one command can be given, but got {args.Length}");
+
+        try
+        {
+            return args[0].Trim().ToLowerInvariant() switch
+            {
+                "test" => RunAllTests() ? 0 : 1,
+                "run-all" => RunAllUseCases() ? 0 : 1,
+                "experiment" => RunExperiment() ? 0 : 1,
+                _ => Usage($"\"{args[0]}\" isn't a command")
+            };
+        }
+        catch (Exception ex)
+        {
+            // An unexpected error in a command is a failure, never a success
+            _output.WriteLine($"Unexpected error ({ex.GetType().Name}): {ex.Message}");
+            return 1;
+        }
     }
 
     #endregion
@@ -181,6 +205,9 @@ public sealed class ConsoleApp
             case "5":
                 ChooseSortingAndRanking();
                 break;
+            case "6":
+                RunExperiment();
+                break;
             case "7":
                 ResetOrReload();
                 break;
@@ -244,11 +271,13 @@ public sealed class ConsoleApp
     /// <summary>
     /// Runs all the application tests and prints the summary of the results.
     /// </summary>
-    private void RunAllTests()
+    /// <returns><see langword="true"/> if no test failed.</returns>
+    private bool RunAllTests()
     {
         _output.WriteLine("The app is running all tests...");
         TestRunSummary summary = TestRunner.Run(TestProgram.AllTests());
         TestRunner.Print(summary, _output);
+        return summary.Failed == 0;
     }
 
     /// <summary>
@@ -265,6 +294,36 @@ public sealed class ConsoleApp
 
         _output.WriteLine($"{result.Steps.Count} steps, {result.Passed} passed, {result.Failed} failed");
         return result.AllPassed;
+    }
+
+    /// <summary>
+    /// Runs the performance comparison.
+    /// </summary>
+    /// <remarks>
+    /// A placeholder until the experiment is built in step 8.
+    /// </remarks>
+    /// <returns><see langword="true"/> if the experiment ran without errors.</returns>
+    private bool RunExperiment()
+    {
+        //TODO
+        _output.WriteLine("The performance comparison is not available yet.");
+        return false;
+    }
+
+    /// <summary>
+    /// Prints what went wrong with the given arguments, and displays a list of valid ones.
+    /// </summary>
+    /// <param name="problem">What was wrong.</param>
+    /// <returns>Returns 1, which for main means a bad argument.</returns>
+    private int Usage(string problem)
+    {
+        _output.WriteLine($"Invalid arguments: {problem}.");
+        _output.WriteLine("Usage: Cli [--settings <path>] [test | run-all | experiment]");
+        _output.WriteLine("  (no command)  opens the menu");
+        _output.WriteLine("  test          runs all tests; exit code 0 if none failed, 1 otherwise");
+        _output.WriteLine("  run-all       runs all use cases; exit code 0 if every step passed, 1 otherwise");
+        _output.WriteLine("  experiment    runs the performance comparison; exit code 0, or 1 on an error");
+        return 1; // Bad Argument
     }
 
     /// <summary>
