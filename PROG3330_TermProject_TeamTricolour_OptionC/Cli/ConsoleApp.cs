@@ -5,6 +5,7 @@
 
 using Cca.Application.Import;
 using Cca.Application.Reports;
+using Cca.Application.Runner;
 using Cca.Application.Services;
 using Cca.Application.Settings;
 using Cca.Cli.Presenters;
@@ -32,6 +33,7 @@ public sealed class ConsoleApp
     private readonly DatasetService _datasets;
     private readonly AppSettings _settings;
     private readonly ReportService _reports;
+    private readonly UseCaseRunner _runner;
 
     /// <summary>
     /// List of all use cases, with a short name.
@@ -76,6 +78,7 @@ public sealed class ConsoleApp
         _workspace = AppComposer.CreateWorkspace();
         _datasets = AppComposer.CreateDatasetService(_workspace);
         _reports = AppComposer.CreateReportService();
+        _runner = AppComposer.CreateUseCaseRunner();
     }
 
     #endregion
@@ -169,6 +172,9 @@ public sealed class ConsoleApp
             case "2":
                 RunOneUseCase();
                 break;
+            case "3":
+                RunAllUseCases();
+                break;
             case "4":
                 RunAllTests();
                 break;
@@ -225,7 +231,7 @@ public sealed class ConsoleApp
     #region Menu Items...
 
     /// <summary>
-    /// Inputs the user to provide the dataset path, and loads it once given.
+    /// Asks the user for the dataset path, and loads it once given.
     /// </summary>
     private void LoadDataset()
     {
@@ -243,6 +249,22 @@ public sealed class ConsoleApp
         _output.WriteLine("The app is running all tests...");
         TestRunSummary summary = TestRunner.Run(TestProgram.AllTests());
         TestRunner.Print(summary, _output);
+    }
+
+    /// <summary>
+    /// Runs every use case on a fresh workspace and prints PASS or FAIL for each step.
+    /// </summary>
+    /// <returns><see langword="true"/> if every step passed, else <see langword="false"/>.</returns>
+    private bool RunAllUseCases()
+    {
+        _output.WriteLine("Run all use cases (uses a fresh workspace)");
+        RunAllResult result = _runner.RunAll(_settings);
+
+        foreach (StepResult step in result.Steps)
+            _output.WriteLine($" {(step.Passed ? "PASS" : "FAIL")} {step.Id} {step.Name}: {step.Detail}");
+
+        _output.WriteLine($"{result.Steps.Count} steps, {result.Passed} passed, {result.Failed} failed");
+        return result.AllPassed;
     }
 
     /// <summary>
