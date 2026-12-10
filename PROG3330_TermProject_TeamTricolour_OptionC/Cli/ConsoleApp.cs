@@ -5,6 +5,7 @@
 
 using Cca.Application.Import;
 using Cca.Application.Services;
+using Cca.Application.Settings;
 using Cca.Cli.Presenters;
 using Cca.Domain.Findings;
 using Cca.Infrastructure.Composition;
@@ -27,6 +28,7 @@ public sealed class ConsoleApp
     private readonly TextWriter _output;
     private readonly Workspace _workspace;
     private readonly DatasetService _datasets;
+    private readonly AppSettings _settings;
 
     /// <summary>
     /// The valid menu choices.
@@ -37,13 +39,15 @@ public sealed class ConsoleApp
 
     #region Constructors...
 
-    public ConsoleApp(TextReader input, TextWriter output)
+    public ConsoleApp(TextReader input, TextWriter output, AppSettings settings)
     {
         ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(output);
+        ArgumentNullException.ThrowIfNull(settings);
 
         _input = input;
         _output = output;
+        _settings = settings;
         _workspace = AppComposer.CreateWorkspace();
         _datasets = AppComposer.CreateDatasetService(_workspace);
     }
@@ -62,6 +66,11 @@ public sealed class ConsoleApp
     public int Run(string[] args)
     {
         ArgumentNullException.ThrowIfNull(args);
+
+        // Prints the loaded settings, and any warnings received during load
+        _output.WriteLine(_settings.SettingsPath is null ? "Settings: none found" : $"Settings: {_settings.SettingsPath}");
+        foreach (string warning in _settings.Warnings)
+            _output.WriteLine($"Warning: {warning}");
 
         RunMenu();
         return 0;
@@ -257,6 +266,24 @@ public sealed class ConsoleApp
                 return mode.Key;
 
         return "(custom)";
+    }
+
+    /// <summary>
+    /// Gets a path from settings or prompts the user to provide one.
+    /// </summary>
+    /// <param name="what">The description of the requested path.</param>
+    /// <param name="configured">The path configured in settings, if available.</param>
+    /// <returns>The configured or user-provided path, or <see langword="null"/> when no path is provided.</returns>
+    private string? PathFromSettingsOrPrompt(string what, string? configured)
+    {
+        if (configured is not null)
+        {
+            _output.WriteLine($"Using {what} from settings: {configured}");
+            return configured;
+        }
+
+        string? typed = Prompt($"Path to {what} (not in settings)");
+        return string.IsNullOrWhiteSpace(typed) ? null : typed;
     }
 
     #endregion

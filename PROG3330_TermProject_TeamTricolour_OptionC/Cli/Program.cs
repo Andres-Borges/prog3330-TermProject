@@ -3,6 +3,9 @@
 //
 // The entry point of the CLI application.
 
+using Cca.Application.Settings;
+using Cca.Infrastructure.Settings;
+
 namespace Cca.Cli;
 
 /// <summary>
@@ -15,7 +18,8 @@ public static class Program
 {
     public static int Main(string[] args)
     {
-        var app = new ConsoleApp(Console.In, Console.Out);
+        AppSettings settings = SettingsLoader.Load();
+        var app = new ConsoleApp(Console.In, Console.Out, settings);
         return app.Run(args);
     }
 }
