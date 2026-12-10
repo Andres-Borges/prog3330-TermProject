@@ -183,6 +183,29 @@ public static class DomainPresenter
             output.WriteLine($"    ... and {result.Records.Count - MaxRecordsShown} more.");
     }
 
+    /// <summary>
+    /// Prints findings sorted by the specified criteria, including details of the last sorting operation.
+    /// </summary>
+    /// <param name="findings">The findings to display.</param>
+    /// <param name="choices">The sorting criteria used to order the findings.</param>
+    /// <param name="decimals">The number of decimal places used to format priority scores.</param>
+    /// <param name="output">The writer used to display the findings and sorting details.</param>
+    public static void PrintSortedFindings(FindingsArray findings, string choices, int decimals, TextWriter output)
+    {
+        ArgumentNullException.ThrowIfNull(findings);
+        ArgumentNullException.ThrowIfNull(output);
+
+        output.WriteLine($"Findings sorted by {choices} ({findings.Count}):");
+        PrintFindingList(findings, decimals, output);
+
+        if (findings.LastSort is SortResult sort)
+        {
+            string milliseconds = sort.Elapsed.TotalMilliseconds.ToString("0.###", CultureInfo.InvariantCulture);
+            output.WriteLine($"Last sort: {sort.Algorithm} on {sort.Count} findings, "
+                + $"{sort.Comparisons} comparisons, {sort.Moves} moves, {milliseconds} ms");
+        }
+    }
+
     #region Helpers...
 
     /// <summary>

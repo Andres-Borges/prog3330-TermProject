@@ -167,6 +167,9 @@ public sealed class ConsoleApp
             case "4":
                 RunAllTests();
                 break;
+            case "5":
+                ChooseSortingAndRanking();
+                break;
             case "7":
                 ResetOrReload();
                 break;
@@ -303,6 +306,12 @@ public sealed class ConsoleApp
             case "UC05":
                 ShowAndEvaluateRule();
                 break;
+            case "UC07":
+                ChooseSortingAndRanking();
+                break;
+            case "UC08":
+                AppendRecords();
+                break;
             case "UC10":
                 ResetOrReload();
                 break;
@@ -423,6 +432,72 @@ public sealed class ConsoleApp
 
         InspectionResult result = new RuleInspector().Inspect(session.Configuration.Roots, session.Analysis.Groups, rootId, groupKey);
         DataPresenter.PrintInspection(result, _output);
+    }
+
+    /// <summary>
+    /// Picks the sorting algorithm and the ranking mode. After that, shows the findings re-sorted.
+    /// </summary>
+    /// <remarks>
+    /// Pressing the Enter key keeps the current choice.
+    /// </remarks>
+    private void ChooseSortingAndRanking()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        _output.WriteLine("UC07  Sort findings");
+        _output.WriteLine($"Current choices: {_workspace.Sorter.Name}, ranking {ActiveRankingName(session)}");
+
+        FindingSorter[] sorters = [_workspace.BulkSorter, _workspace.InsertSorter];
+        string[] sorterNames = [sorters[0].Name, sorters[1].Name];
+
+        string? sorterName = PromptChoice("Sorting algorithms", sorterNames, enterMeans: "keep the current one");
+        FindingSorter? sorter = sorterName is null ? null : (sorterName == sorters[0].Name ? sorters[0] : sorters[1]);
+
+        var modeNames = new List<string>(session.Configuration.RankingModes.Keys);
+        var modeKeys = new List<string>();
+        foreach (string name in modeNames)
+            modeKeys.Add(string.Join(", ", session.Configuration.RankingModes[name].Keys));
+
+        string? mode = PromptChoice("Ranking modes", modeNames, modeKeys, enterMeans: "keep the current one");
+
+        // We do the sorter first, so that a ranking change is sorted by the newly chosen algorithm.
+        if (sorter is not null)
+            _workspace.SelectSorter(sorter);
+        if (mode is not null)
+            _workspace.SelectRankingMode(mode);
+
+        DomainPresenter.PrintSortedFindings(session.Findings, $"{_workspace.Sorter.Name}, ranking {ActiveRankingName(session)}",
+            session.Configuration.RoundingDecimalPlaces, _output);
+    }
+
+    /// <summary>
+    /// Appends the records from the dataset file to the active dataset. After that, displays what changed.
+    /// </summary>
+    private void AppendRecords()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        _output.WriteLine("UC08  Append records");
+
+        string? path = PromptPathWithDefault("file to append", _settings.AppendValidFile);
+        if (path is null)
+            return;
+
+        int findingsBefore = session.Findings.Count;
+        AppendResult result = _datasets.Append(path);
+        ImportPresenter.PrintAppend(result, _output);
+
+        if (!result.Succeeded)
+            return;
+
+        _output.WriteLine($"Records now: {session.AcceptedCount}, in the record list and the AVL index together.");
+        _output.WriteLine($"Findings: {findingsBefore} before, {session.Findings.Count} now.");
+        DomainPresenter.PrintSortedFindings(session.Findings, $"{_workspace.Sorter.Name}, ranking {ActiveRankingName(session)}",
+            session.Configuration.RoundingDecimalPlaces, _output);
     }
 
     #endregion
@@ -628,8 +703,9 @@ public sealed class ConsoleApp
     /// <param name="choices">The available choices.</param>
     /// <param name="descriptions">Optional set of descriptions that are displayed alongside each choice.</param>
     /// <param name="numbered">Whether to display choices with numbers and accept numeric selection.</param>
+    /// <param name="enterMeans">What the Enter key means for the current choice prompt. Go Back by default.</param>
     /// <returns>The selected choice, or <see langword="null"/> if the user presses Enter or the input ends.</returns>
-    private string? PromptChoice(string title, IReadOnlyList<string> choices, IReadOnlyList<string>? descriptions = null, bool numbered = true)
+    private string? PromptChoice(string title, IReadOnlyList<string> choices, IReadOnlyList<string>? descriptions = null, bool numbered = true, string enterMeans = "go back")
     {
         _output.WriteLine($"{title}:");
         for (int i = 0; i < choices.Count; i++)
@@ -639,7 +715,7 @@ public sealed class ConsoleApp
             _output.WriteLine($"{prefix}{choices[i]}{description}");
         }
 
-        string prompt = numbered ? "Please choose a number or name (or press Enter to go back)" : "Please choose a name from the list (or press Enter to go back)";
+        string prompt = numbered ? $"Please choose a number or name (or press Enter to {enterMeans})" : $"Please choose a name from the list (or press Enter to {enterMeans})";
 
         while (true)
         {
@@ -674,6 +750,23 @@ public sealed class ConsoleApp
     /// <returns><see langword="true"/> if the input is a valid positive ID; otherwise, <see langword="false"/>.</returns>
     private static bool TryParseId(string input, out long id)
     => long.TryParse(input.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out id) && id >= 1;
+
+    /// <summary>
+    /// Prompts the user for a path, offering a configured fallback.
+    /// </summary>
+    /// <param name="what">The description of the requested path.</param>
+    /// <param name="fallback">The default path for an empty answer, if given.</param>
+    /// <returns>The inputed or fallback path, or <see langword="null"/> if the user decided to go back or the input ends.</returns>
+    private string? PromptPathWithDefault(string what, string? fallback)
+    {
+        string message = fallback is null ? $"Path to the {what} (or press Enter to go back)" : $"Path to the {what} (press Enter for {fallback})";
+
+        string? typed = Prompt(message);
+        if (typed is null)
+            return null;
+
+        return string.IsNullOrWhiteSpace(typed) ? fallback : typed;
+    }
 
     #endregion
 
