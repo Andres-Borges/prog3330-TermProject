@@ -12,7 +12,6 @@ using Cca.Infrastructure.Composition;
 using Cca.Tests;
 using Cca.Tests.Runner;
 using System.Globalization;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Cca.Cli;
 
@@ -307,6 +306,21 @@ public sealed class ConsoleApp
             case "UC10":
                 ResetOrReload();
                 break;
+            case "C1":
+                ShowMetrics();
+                break;
+            case "C2":
+                ShowChanges();
+                break;
+            case "C3":
+                ShowComparison(level: null);
+                break;
+            case "C4":
+                ReviewFindings();
+                break;
+            case "C-ALL":
+                RunDomainUseCases();
+                break;
             default:
                 _output.WriteLine($"{id} isn't available yet.");
                 break;
@@ -314,6 +328,8 @@ public sealed class ConsoleApp
     }
 
     #region Use Case Methods...
+
+    #region UC02 - UC10...
 
     /// <summary>
     /// Shows the improt report, with every rejection's location and reasons.
@@ -408,6 +424,128 @@ public sealed class ConsoleApp
         InspectionResult result = new RuleInspector().Inspect(session.Configuration.Roots, session.Analysis.Groups, rootId, groupKey);
         DataPresenter.PrintInspection(result, _output);
     }
+
+    #endregion
+
+    #region C1 - C-ALL...
+
+    /// <summary>
+    /// Displays the metrics for each topic/format group in each window.
+    /// </summary>
+    private void ShowMetrics()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        _output.WriteLine("C1  Calculate content metrics");
+        DomainPresenter.PrintMetrics(session.Analysis, session.Configuration.RoundingDecimalPlaces, _output);
+    }
+
+    /// <summary>
+    /// Displays every rule tree's outcome for every group.
+    /// </summary>
+    /// <remarks>
+    /// After that, displays the findings they produced.
+    /// </remarks>
+    private void ShowChanges()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        _output.WriteLine("C2  Detect changes");
+        DomainPresenter.PrintOutcomes(session.Analysis, session.Findings, session.Configuration.RoundingDecimalPlaces, _output);
+    }
+
+    /// <summary>
+    /// Compares the baseline and the current windows with explicit denominators.
+    /// </summary>
+    /// <param name="level">The grouping to compare by, or <see langword="null"/> to ask the user.</param>
+    private void ShowComparison(ComparisonLevel? level)
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        if (level is null)
+        {
+            // Asks the user for the level
+            string? choice = PromptChoice("Compare by", ["topic/format", "topic", "format"]);
+            if (choice is null)
+                return;
+
+            level = choice switch
+            {
+                "topic" => ComparisonLevel.Topic,
+                "format" => ComparisonLevel.Format,
+                _ => ComparisonLevel.TopicAndFormat
+            };
+        }
+
+        _output.WriteLine($"C3  Compare content groups (by {level})");
+        ComparisonResult result = new ComparisonService().Compare(session.Store.Records, session.Configuration, level.Value);
+        DomainPresenter.PrintComparison(result, session.Configuration.RoundingDecimalPlaces, _output);
+    }
+
+    /// <summary>
+    /// Displays ranked findings, and then the supporting records of the one the user picked.
+    /// </summary>
+    /// <remarks>
+    /// User choice is looked up through the AVL index.
+    /// </remarks>
+    private void ReviewFindings()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        _output.WriteLine("C4  Prioritize review");
+        var review = new ReviewService();
+        int decimals = session.Configuration.RoundingDecimalPlaces;
+
+        RankedFindings ranked = review.Rank(session.Findings, session.Analysis);
+        DomainPresenter.PrintRankedFindings(ranked, decimals, _output);
+
+        if (ranked.Items.Count == 0)
+            return;
+
+        while (true)
+        {
+            string? selection = Prompt("Please pick a finding by number or ID (or press Enter to go back)");
+            if (selection is null || string.IsNullOrWhiteSpace(selection))
+                return;
+
+            ReviewResult result = review.Review(session.Findings, session.Store.Index, selection);
+            if (!result.Succeeded)
+            {
+                _output.WriteLine(result.Message);
+                continue; // asks the user again
+            }
+
+            DomainPresenter.PrintReview(result, decimals, _output);
+            return;
+        }
+    }
+
+    /// <summary>
+    /// Runs C1 to C4, in order.
+    /// </summary>
+    /// <remarks>
+    /// Runs C3 comparing by topic/format, so as to not ask the user.
+    /// </remarks>
+    private void RunDomainUseCases()
+    {
+        ShowMetrics();
+        _output.WriteLine();
+        ShowChanges();
+        _output.WriteLine();
+        ShowComparison(ComparisonLevel.TopicAndFormat);
+        _output.WriteLine();
+        ReviewFindings();
+    }
+
+    #endregion
 
     #endregion
 
