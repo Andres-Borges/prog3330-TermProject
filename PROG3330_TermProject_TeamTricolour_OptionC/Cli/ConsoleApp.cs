@@ -538,20 +538,41 @@ public sealed class ConsoleApp
     }
 
     /// <summary>
-    /// Runs C1 to C4, in order.
+    /// Runs C1 to C4, in order, with a PASS or FAIL line for each. A failing step doesn't stop the rest.
     /// </summary>
     /// <remarks>
     /// Runs C3 comparing by topic/format, so as to not ask the user.
     /// </remarks>
     private void RunDomainUseCases()
     {
-        ShowMetrics();
-        _output.WriteLine();
-        ShowChanges();
-        _output.WriteLine();
-        ShowComparison(ComparisonLevel.TopicAndFormat);
-        _output.WriteLine();
-        ReviewFindings();
+        _output.WriteLine("UC06  Run C1 to C4 in order");
+
+        (string Id, Action Body)[] steps =
+        [
+            ("C1", ShowMetrics),
+            ("C2", ShowChanges),
+            ("C3", () => ShowComparison(ComparisonLevel.TopicAndFormat)),
+            ("C4", ReviewFindings),
+        ];
+
+        int passed = 0;
+        foreach ((string id, Action body) in steps)
+        {
+            try
+            {
+                body();
+                _output.WriteLine($"PASS {id}");
+                passed++;
+            }
+            catch (Exception ex)
+            {
+                _output.WriteLine($"FAIL {id}: unexpected {ex.GetType().Name}: {ex.Message}");
+            }
+
+            _output.WriteLine();
+        }
+
+        _output.WriteLine($"UC06: {steps.Length} steps, {passed} passed, {steps.Length - passed} failed");
     }
 
     #endregion
