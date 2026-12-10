@@ -66,7 +66,7 @@ public sealed class ReportService
     /// <param name="session">The dataset to report on.</param>
     /// <param name="sorterName">The name of the active sorting algorithm.</param>
     /// <param name="rankingName">The name of the active ranking mode.</param>
-    /// <param name="path">The output path inputed by the user.</param>
+    /// <param name="path">The output path inputted by the user.</param>
     /// <returns>The result of the report export, including any errors.</returns>
     public ReportWriteResult Export(Session session, string sorterName, string rankingName, string? path)
     {

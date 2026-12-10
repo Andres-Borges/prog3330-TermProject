@@ -107,7 +107,7 @@ public sealed class ConsoleApp
     #region Menu...
 
     /// <summary>
-    /// Builds and runs the menu. Keeps running until the user chooses to exit the appliaction (chooses option 0).
+    /// Builds and runs the menu. Keeps running until the user chooses to exit the application (chooses option 0).
     /// </summary>
     private void RunMenu()
     {
@@ -156,7 +156,7 @@ public sealed class ConsoleApp
     }
 
     /// <summary>
-    /// Handles the valid choice the user inputed in the console.
+    /// Handles the valid choice the user inputted in the console.
     /// </summary>
     /// <param name="choice">The user's choice, validated by <see cref="ReadMenuChoice"/>.</param>
     private void Handle(string choice)
@@ -272,7 +272,7 @@ public sealed class ConsoleApp
     }
 
     /// <summary>
-    /// Prompts the user to pick one user case, and runs it.
+    /// Prompts the user to pick one use case, and runs it.
     /// </summary>
     private void RunOneUseCase()
     {
@@ -355,7 +355,7 @@ public sealed class ConsoleApp
     #region UC02 - UC12...
 
     /// <summary>
-    /// Shows the improt report, with every rejection's location and reasons.
+    /// Shows the import report, with every rejection's location and reasons.
     /// </summary>
     private void ShowImportReport()
     {
@@ -793,7 +793,7 @@ public sealed class ConsoleApp
     /// </summary>
     /// <param name="what">The description of the requested path.</param>
     /// <param name="fallback">The default path for an empty answer, if given.</param>
-    /// <returns>The inputed or fallback path, or <see langword="null"/> if the user decided to go back or the input ends.</returns>
+    /// <returns>The inputted or fallback path, or <see langword="null"/> if the user decided to go back or the input ends.</returns>
     private string? PromptPathWithDefault(string what, string? fallback)
     {
         string message = fallback is null ? $"Path to the {what} (or press Enter to go back)" : $"Path to the {what} (press Enter for {fallback})";
