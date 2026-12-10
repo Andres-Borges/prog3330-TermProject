@@ -18,20 +18,29 @@ namespace Cca.Tests;
 /// </summary>
 public static class TestProgram
 {
-    public static int Main()
+    /// <summary>
+    /// Retrieves all application tests.
+    /// </summary>
+    /// <returns>A list containing all of the application's test suites.</returns>
+    public static List<TestCase> AllTests()
     {
         var tests = new List<TestCase>();
 
         tests.AddRange(ImportTests.All());
-        
+
         // Tests added by Aden
         tests.AddRange(RuleTests.All());
         tests.AddRange(SortTests.All());
         tests.AddRange(DomainTests.All());
 
         // TODO: Add other tests here
-        
-        TestRunSummary summary = TestRunner.Run(tests);
+
+        return tests;
+    }
+
+    public static int Main()
+    {
+        TestRunSummary summary = TestRunner.Run(AllTests());
         TestRunner.Print(summary, Console.Out);
 
         return summary.Failed == 0 ? 0 : 1;

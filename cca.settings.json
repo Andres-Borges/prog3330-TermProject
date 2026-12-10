@@ -1,0 +1,34 @@
+{
+    "packRoot": "data/Option_C_Creator_Content",
+    "demo": {
+        "sample": "sample_verified.json",
+        "mixedInvalid": "fixtures/mixed_invalid.json",
+        "malformed": "fixtures/malformed.json",
+        "empty": "fixtures/empty.json",
+        "appendValid": "fixtures/append_valid.json",
+        "appendDuplicate": "fixtures/append_duplicate.json"
+    },
+    "experiment": {
+        "sizes": [
+            100,
+            1000,
+            10000
+        ],
+        "insertionOrders": [
+            "increasing",
+            "shuffled"
+        ],
+        "lookupQueries": "fixtures/lookup_queries.json",
+        "scaleFilePattern": "scale/data_{size}_{order}.json",
+        "sortingFilePattern": "sorting/findings_{size}_shuffled.json",
+        "expectedOrderPattern": "sorting/expected_order_{size}.json",
+        "updates": "sorting/updates.json",
+        "millionFile": "data_1000000_shuffled.json",
+        "warmupRuns": 1,
+        "measuredRuns": 3
+    },
+    "output": {
+        "reportFile": "out/findings-report.md",
+        "experimentFile": "out/experiment.md"
+    }
+}

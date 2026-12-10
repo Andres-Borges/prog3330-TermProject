@@ -5,15 +5,13 @@
 
 using Cca.Application.Import;
 using Cca.Application.Reports;
+using Cca.Application.Runner;
 using Cca.Application.Services;
 using Cca.Infrastructure.Import;
 using Cca.Infrastructure.Reports;
 
 namespace Cca.Infrastructure.Composition;
 
-/// <summary>
-/// Wires the import and validation workstream's concrete types.
-/// </summary>
 public static partial class AppComposer
 {
     #region Methods...
@@ -52,6 +50,21 @@ public static partial class AppComposer
     /// </summary>
     /// <returns>A instance of <see cref="MarkdownReportWriter"/>.</returns>
     public static IReportWriter CreateReportWriter() => new MarkdownReportWriter();
+
+    /// <summary>
+    /// Creates the report service.
+    /// </summary>
+    /// <returns>A instance of <see cref="ReportService"/>.</returns>
+    public static ReportService CreateReportService() => new(CreateReportWriter(), CreatePathResolver());
+
+    /// <summary>
+    /// Creates the use case runner to run all use cases.
+    /// </summary>
+    /// <remarks>
+    /// Creates its own workspace as to not interfere with the active menu session.
+    /// </remarks>
+    /// <returns>A instance of <see cref="UseCaseRunner"/>.</returns>
+    public static UseCaseRunner CreateUseCaseRunner() => new(CreateWorkspace, CreateDatasetService, CreateReportService());
 
     #endregion
 }
