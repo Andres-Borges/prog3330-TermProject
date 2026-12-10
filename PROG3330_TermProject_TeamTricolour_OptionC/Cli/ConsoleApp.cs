@@ -38,19 +38,21 @@ public sealed class ConsoleApp
     /// </summary>
     private static readonly (string Id, string Name)[] UseCases =
     [
+        ("UC01", "Set and load a dataset"),
         ("UC02", "Validate records (import report)"),
         ("UC03", "Traverse records"),
         ("UC04", "Find a record by ID"),
         ("UC05", "Show and evaluate a rule"),
+        ("UC06", "Run C1 to C4 in order"),
         ("C1", "Calculate content metrics"),
         ("C2", "Detect changes"),
         ("C3", "Compare content groups"),
         ("C4", "Prioritize review"),
-        ("C-ALL", "Run C1 to C4 in order (UC06)"),
         ("UC07", "Sort findings"),
         ("UC08", "Append records"),
         ("UC09", "Export a findings report"),
         ("UC10", "Reset or reload"),
+        ("UC11", "Run all tests"),
     ];
 
     /// <summary>
@@ -297,6 +299,9 @@ public sealed class ConsoleApp
     {
         switch (id)
         {
+            case "UC01":
+                LoadDataset();
+                break;
             case "UC02":
                 ShowImportReport();
                 break;
@@ -308,6 +313,9 @@ public sealed class ConsoleApp
                 break;
             case "UC05":
                 ShowAndEvaluateRule();
+                break;
+            case "UC06":
+                RunDomainUseCases();
                 break;
             case "UC07":
                 ChooseSortingAndRanking();
@@ -321,6 +329,9 @@ public sealed class ConsoleApp
             case "UC10":
                 ResetOrReload();
                 break;
+            case "UC11":
+                RunAllTests();
+                break;
             case "C1":
                 ShowMetrics();
                 break;
@@ -333,9 +344,6 @@ public sealed class ConsoleApp
             case "C4":
                 ReviewFindings();
                 break;
-            case "C-ALL":
-                RunDomainUseCases();
-                break;
             default:
                 _output.WriteLine($"{id} isn't available yet.");
                 break;
@@ -344,7 +352,7 @@ public sealed class ConsoleApp
 
     #region Use Case Methods...
 
-    #region UC02 - UC10...
+    #region UC02 - UC12...
 
     /// <summary>
     /// Shows the improt report, with every rejection's location and reasons.
@@ -529,9 +537,26 @@ public sealed class ConsoleApp
         _output.WriteLine(result.Succeeded ? $"The report was written to {result.FullPath}" : $"The report couldn't be written: {result.Error}. Nothing was left behind. Please try another path.");
     }
 
+    /// <summary>
+    /// Runs C1 to C4, in order.
+    /// </summary>
+    /// <remarks>
+    /// Runs C3 comparing by topic/format, so as to not ask the user.
+    /// </remarks>
+    private void RunDomainUseCases()
+    {
+        ShowMetrics();
+        _output.WriteLine();
+        ShowChanges();
+        _output.WriteLine();
+        ShowComparison(ComparisonLevel.TopicAndFormat);
+        _output.WriteLine();
+        ReviewFindings();
+    }
+
     #endregion
 
-    #region C1 - C-ALL...
+    #region C1 - C4...
 
     /// <summary>
     /// Displays the metrics for each topic/format group in each window.
@@ -630,23 +655,6 @@ public sealed class ConsoleApp
             DomainPresenter.PrintReview(result, decimals, _output);
             return;
         }
-    }
-
-    /// <summary>
-    /// Runs C1 to C4, in order.
-    /// </summary>
-    /// <remarks>
-    /// Runs C3 comparing by topic/format, so as to not ask the user.
-    /// </remarks>
-    private void RunDomainUseCases()
-    {
-        ShowMetrics();
-        _output.WriteLine();
-        ShowChanges();
-        _output.WriteLine();
-        ShowComparison(ComparisonLevel.TopicAndFormat);
-        _output.WriteLine();
-        ReviewFindings();
     }
 
     #endregion
