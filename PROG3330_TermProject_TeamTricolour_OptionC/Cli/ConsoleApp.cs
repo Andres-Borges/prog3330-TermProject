@@ -4,6 +4,7 @@
 // This class handles the menu loop, the header and the menu items.
 
 using Cca.Application.Import;
+using Cca.Application.Reports;
 using Cca.Application.Services;
 using Cca.Application.Settings;
 using Cca.Cli.Presenters;
@@ -30,6 +31,7 @@ public sealed class ConsoleApp
     private readonly Workspace _workspace;
     private readonly DatasetService _datasets;
     private readonly AppSettings _settings;
+    private readonly ReportService _reports;
 
     /// <summary>
     /// List of all use cases, with a short name.
@@ -71,6 +73,7 @@ public sealed class ConsoleApp
         _settings = settings;
         _workspace = AppComposer.CreateWorkspace();
         _datasets = AppComposer.CreateDatasetService(_workspace);
+        _reports = AppComposer.CreateReportService();
     }
 
     #endregion
@@ -312,6 +315,9 @@ public sealed class ConsoleApp
             case "UC08":
                 AppendRecords();
                 break;
+            case "UC09":
+                ExportReport();
+                break;
             case "UC10":
                 ResetOrReload();
                 break;
@@ -498,6 +504,29 @@ public sealed class ConsoleApp
         _output.WriteLine($"Findings: {findingsBefore} before, {session.Findings.Count} now.");
         DomainPresenter.PrintSortedFindings(session.Findings, $"{_workspace.Sorter.Name}, ranking {ActiveRankingName(session)}",
             session.Configuration.RoundingDecimalPlaces, _output);
+    }
+
+    /// <summary>
+    /// Writes the findings report to a path picked by the user.
+    /// </summary>
+    /// <remarks>
+    /// Pressing the Enter key uses one from settings.
+    /// </remarks>
+    private void ExportReport()
+    {
+        Session? session = EnsureDataset();
+        if (session is null)
+            return;
+
+        _output.WriteLine("UC09  Export a findings report");
+
+        string? path = PromptPathWithDefault("report file", _settings.ReportFile);
+        if (path is null)
+            return;
+
+        ReportWriteResult result = _reports.Export(session, _workspace.Sorter.Name, ActiveRankingName(session), path);
+
+        _output.WriteLine(result.Succeeded ? $"The report was written to {result.FullPath}" : $"The report couldn't be written: {result.Error}. Nothing was left behind. Please try another path.");
     }
 
     #endregion

@@ -53,5 +53,11 @@ public static partial class AppComposer
     /// <returns>A instance of <see cref="MarkdownReportWriter"/>.</returns>
     public static IReportWriter CreateReportWriter() => new MarkdownReportWriter();
 
+    /// <summary>
+    /// Creaets the report service.
+    /// </summary>
+    /// <returns>A instance of <see cref="ReportService"/>.</returns>
+    public static ReportService CreateReportService() => new(CreateReportWriter(), CreatePathResolver());
+
     #endregion
 }
