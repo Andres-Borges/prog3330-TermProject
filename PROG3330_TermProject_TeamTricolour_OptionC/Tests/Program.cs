@@ -33,7 +33,9 @@ public static class TestProgram
         tests.AddRange(SortTests.All());
         tests.AddRange(DomainTests.All());
 
-        // TODO: Add other tests here
+        // Tests added by Jess
+        // Workstream 3 - Data Structures and Lookup
+        tests.AddRange(RecordStructureTests.All());
 
         return tests;
     }
