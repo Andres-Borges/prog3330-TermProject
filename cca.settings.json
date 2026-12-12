@@ -6,7 +6,8 @@
         "malformed": "fixtures/malformed.json",
         "empty": "fixtures/empty.json",
         "appendValid": "fixtures/append_valid.json",
-        "appendDuplicate": "fixtures/append_duplicate.json"
+        "appendDuplicate": "fixtures/append_duplicate.json",
+        "extensionRule": null
     },
     "experiment": {
         "sizes": [

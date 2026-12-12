@@ -28,6 +28,8 @@ public sealed class DatasetService
     private readonly RuleTreeBuilder _rules;
     private readonly AnalysisService _analysis;
     private readonly Workspace _workspace;
+    private readonly IRuleSpecReader? _ruleReader;
+    private readonly string? _extraRuleFile;
 
     private readonly EnvelopeValidator _envelopes = new();
     private readonly ConfigurationValidator _configurations = new();
@@ -37,7 +39,7 @@ public sealed class DatasetService
     #region Constructors...
 
     public DatasetService(IDatasetReader reader, IPathResolver paths, RuleTreeBuilder rules,
-        AnalysisService analysis, Workspace workspace)
+        AnalysisService analysis, Workspace workspace, IRuleSpecReader? ruleReader = null, string? extraRuleFile = null)
     {
         ArgumentNullException.ThrowIfNull(reader);
         ArgumentNullException.ThrowIfNull(paths);
@@ -45,11 +47,16 @@ public sealed class DatasetService
         ArgumentNullException.ThrowIfNull(analysis);
         ArgumentNullException.ThrowIfNull(workspace);
 
+        if (extraRuleFile is not null && ruleReader is null)
+            throw new ArgumentException("An extra rule file needs a rule reader.", nameof(ruleReader));
+
         _reader = reader;
         _paths = paths;
         _rules = rules;
         _analysis = analysis;
         _workspace = workspace;
+        _ruleReader = ruleReader;
+        _extraRuleFile = extraRuleFile;
     }
 
     #endregion
@@ -87,6 +94,15 @@ public sealed class DatasetService
             return LoadResult.Failed(ImportFailure.InvalidConfiguration, fullPath, configurationCheck.Errors);
 
         CheckedConfiguration checkedConfiguration = configurationCheck.Value!;
+
+        if (_extraRuleFile is not null)
+        {
+            (CheckedConfiguration? withExtra, List<string> extraErrors) = AddExtraRule(checkedConfiguration);
+            if (withExtra is null)
+                return LoadResult.Failed(ImportFailure.InvalidConfiguration, fullPath, extraErrors);
+
+            checkedConfiguration = withExtra;
+        }
 
         RuleTreeBuildResult built = _rules.Build(checkedConfiguration.RuleTrees);
         if (!built.Succeeded)
@@ -248,6 +264,33 @@ public sealed class DatasetService
 
         report.Accept(record.Id);
         changedGroups?.Add(record.GroupKey);
+    }
+
+    private (CheckedConfiguration? Configuration, List<string> Errors) AddExtraRule(CheckedConfiguration configuration)
+    {
+        (string? fullPath, ImportFailure failure, string? error) = ResolveFile(_extraRuleFile);
+        if (failure is not ImportFailure.None)
+            return (null, [$"extra rule file: {error}"]);
+
+        RuleSpecReadResult read = _ruleReader!.Read(fullPath!);
+        if (!read.Succeeded)
+            return (null, Prefix($"extra rule file {fullPath}: ", read.Errors));
+
+        var ruleTrees = new List<RuleRootSpec>(configuration.RuleTrees) { read.Root! };
+
+        var withExtra = new CheckedConfiguration(
+            configuration.DatasetVersion,
+            configuration.Seed,
+            configuration.Synthetic,
+            configuration.Grouping,
+            configuration.PriorityDefinition,
+            configuration.Baseline,
+            configuration.Current,
+            configuration.RoundingDecimalPlaces,
+            ruleTrees,
+            configuration.RankingModes);
+
+        return (withExtra, []);
     }
 
     /// <summary>

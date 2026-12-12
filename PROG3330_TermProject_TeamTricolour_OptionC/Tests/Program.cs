@@ -5,6 +5,7 @@
 // Runs all tests from the command line: dotnet run --project Tests
 
 using Cca.Tests.Domain;
+using Cca.Tests.Extension;
 using Cca.Tests.Findings;
 using Cca.Tests.Import;
 using Cca.Tests.Rules;
@@ -36,6 +37,8 @@ public static class TestProgram
         // Tests added by Jess
         // Workstream 3 - Data Structures and Lookup
         tests.AddRange(RecordStructureTests.All());
+
+        tests.AddRange(ExtensionTests.All());
 
         return tests;
     }

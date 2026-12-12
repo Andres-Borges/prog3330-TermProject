@@ -15,6 +15,6 @@ public static partial class AppComposer
         new LowEngagementRuleCreator(),
         new LowRetentionRuleCreator(),
         new RetentionDeclineRuleCreator(),
-        // Extension is going to go here too.
+        new MinimumAffectedVolumeRuleCreator(),
     ]);
 }
