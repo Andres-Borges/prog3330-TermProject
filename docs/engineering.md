@@ -82,7 +82,7 @@ AVL01-AVL04 use hand-picked keys because the scale files can't cover the rotatio
 | RULE08 | An empty AND/OR gets rejected, both by its constructor and when loading `invalid_configuration.json` |
 | RULE09 | Every supplied type name has a creator. Unknown types, metrics and operators get rejected, and so do duplicate root IDs and a severity of 0 or 4 |
 | RULE10 | `MinimumSample` thresholds of 2.5 or -1 get rejected. `NaN` and infinity do too (built in code, since JSON can't hold them) |
-| RULE11 | The `IRule` contract suite, run on every leaf type, `AndRule` and `OrRule` ([Liskov substitution](architecture.md#liskov-substitution)) |
+| RULE11 | The `IRule` contract suite, run on every leaf type, `AndRule` and `OrRule` ([Liskov substitution](architecture.md#liskov-substitution)). Each type is its own test, so a failure shows which type broke |
 | RULE12 | Trees can't change: editing the list you passed into a group's constructor afterwards doesn't affect the group |
 
 **Sorting and updates.** The assignment wants: both algorithms on empty, sorted, reversed, shuffled and tied data, nothing lost, the exact same order from both, and still sorted after appends and priority or ranking changes.
@@ -134,10 +134,10 @@ AVL01-AVL04 use hand-picked keys because the scale files can't cover the rotatio
 | INT05 | Load, analyze and report with `InMemoryDatasetReader` and `RecordingReportWriter`, so no files at all |
 | INT06 | The list and index agree after a load and after an append |
 | INT07 | Run-all on a fresh workspace: every step passes, and another workspace's session doesn't get touched |
-| EXT01 | `MinimumAffectedVolume`: 5 or more is `Match`, below that is `NoMatch`, and undefined is `InsufficientData` |
-| EXT02 | The extension root on `extension.json` matches `extension_expected.json` for every group |
-| EXT03 | With the extension registered, the three original roots still give the outcomes and findings in `expected_sample.json` |
-| EXT04 | IT03, AVL10 and INT07 still pass with the extension registered |
+| EXT01 | `MinimumAffectedVolume` through its creator: 5 is `Match`, 4 is `NoMatch`, and undefined is `InsufficientData`. Thresholds of 2.5 and -1 get rejected, and the tree builder knows the type |
+| EXT02 | `extension.json` with `extension_rule.json`: 4 roots, the last one is the new leaf with the file's metric, operator and threshold, and every group matches `extension_expected.json`. Each match makes a finding the same way the other roots do |
+| EXT03 | With the extension in, the original outcomes match `ruleOutcomes` with the same explanations, the original findings are the same field for field, and with the extension's findings taken out the order is still `orderedFindingIds` (both modes, both sorters) |
+| EXT04 | With the extension in, the iterator order is still `iteratorOrder`, the index has the same height and the same comparisons for the answer file's lookups, the list and index agree, and run-all passes every step and its report lists the new rule |
 | RUN01 | The runner checks itself: a mini suite with one pass, one fail and one skip reports 1/1/1, and keeps going after the failure |
 | PERF01 | A quick experiment check on the 100-size files, 1 run: it produces rows, and the sorted output matches the expected order |
 
@@ -155,4 +155,93 @@ static IEnumerable<TestCase> BlankContract(BlankImplementation blank) => [ /* Ch
 
 ## Extension Exercise
 
-<!-- TODO: Fill this out, this section also seems like a massive headache -->
+The pack's `fixtures/extension_rule.json` asks for one new leaf type, `MinimumAffectedVolume` (`affectedCount >= 5`). It has to go in through our creation mechanism, and everything that was already there has to keep working the same. It all went in as one commit on top of `4255335`.
+
+<!-- TODO: Add the commit hash once it's committed -->
+
+### Change Log
+
+There are two parts to it. The first part is the new rule, and it's the part that shows Open/Closed. Adding a leaf type only took two new files and one line:
+
+- `Domain/Rules/MinimumAffectedVolumeRule.cs`: the new leaf. It's a `LeafRule` like the others, so it gets the comparison and the missing data handling for free. Falling short is `NoMatch`.
+- `Domain/Rules/Creation/MinimumAffectedVolumeRuleCreator.cs`: its creator. It also rejects thresholds that aren't whole numbers 0 or more, since affected views is a count.
+- `Infrastructure/Composition/AppComposer.Rules.cs`: one line that adds the new creator to the list the tree builder gets.
+
+The second part is loading the rule file. `extension.json` is the exact same file as the sample, so the new rule has to come from `extension_rule.json`. That file isn't shaped like a `ruleTrees` entry, and before this the app could only read rules out of the dataset. This only had to be done once, so the next new leaf type would just be the three changes above.
+
+- `Application/Import/IRuleSpecReader.cs` and `Infrastructure/Import/JsonRuleSpecReader.cs`: new. They read the rule file. The reader only checks the file's shape. The leaf type, metric and operator still go through `RuleTreeBuilder` like any other rule.
+- `Application/Services/DatasetService.cs`: if a rule file is set, it gets read and added as one more root after the dataset's own rules. This happens on every load and reload.
+- `Application/Settings/AppSettings.cs`, `Infrastructure/Settings/SettingsLoader.cs` and `cca.settings.json`: the new `demo.extensionRule` setting.
+- `Infrastructure/Composition/AppComposer.Import.cs` and `Cli/ConsoleApp.cs`: pass the setting through to the menu and run-all. The menu header shows `Extra rule file: ...` when it's on.
+
+And the tests:
+
+- `Tests/Extension/ExtensionTests.cs`: new. EXT01-EXT04, plus a RULE11 test for the new leaf.
+- `Tests/Rules/RuleTests.cs`: RULE11 is one test per rule type now, so a failure shows which type broke. It also means the new leaf could get its own RULE11 test without editing this file.
+- `Tests/Program.cs`: adds the extension tests to the list.
+
+Nothing in the evaluator, the record list, the AVL index or `UseCaseRunner` changed. `IRule`, `LeafRule`, `AndRule`, `OrRule`, `RuleTreeBuilder`, `MetricContext` and `AnalysisService` are all the same as before.
+
+The rule file doesn't give a severity. Not decided yet, for now it's 1 (informational) and the leaf is the whole tree. It's also off by default, since the pack calls it "an exercise specification, not an added baseline requirement". That way a normal run of the sample still matches `expected_sample.json`.
+
+To turn it on for a demo:
+
+1. In `cca.settings.json`, change `"extensionRule": null` to `"extensionRule": "fixtures/extension_rule.json"`
+2. Run the menu, choose 1, and load `data/Option_C_Creator_Content/fixtures/extension.json`
+3. Set it back to `null` afterwards
+
+### Before and After
+
+Without the new leaf, the rule can't load. You can still see this by taking the creator line back out of `AppComposer.Rules.cs` and loading `extension.json` with the setting on:
+
+```text
+Load failed (InvalidConfiguration).
+  - configuration.ruleTrees[3].tree: unknown leaf type 'MinimumAffectedVolume'
+```
+
+Run-all fails all 13 steps that way, since nothing loads.
+
+With the leaf in, the same file loads with 4 rules, 4 groups and 8 findings, and run-all passes all 13 steps. C4 in severity mode:
+
+```text
+   1. C-engagement-decline|topic-0/format-0          severity 3, priority 181.745455, affected views 7748
+   2. C-retention-review|topic-0/format-0            severity 2, priority 181.745455, affected views 7748
+   3. C-retention-review|sparse-topic/sparse-format  severity 2, priority 75.000000, affected views 316
+   4. C-extension-volume|topic-0/format-0            severity 1, priority 181.745455, affected views 7748
+   5. C-view-growth|topic-0/format-0                 severity 1, priority 181.745455, affected views 7748
+   6. C-extension-volume|sparse-topic/sparse-format  severity 1, priority 75.000000, affected views 316
+   7. C-extension-volume|topic-1/format-1            severity 1, priority 25.000000, affected views 2721
+   8. C-extension-volume|topic-2/format-0            severity 1, priority 25.000000, affected views 2730
+```
+
+- The four original findings (1, 2, 3 and 5) are in the same order as `orderedFindingIds`.
+- 4 and 5 tie on severity, priority and time, so the finding ID decides it (`C-e` comes before `C-v`).
+- All four groups match the new rule, which is what `extension_expected.json` says.
+
+With the setting off, the sample still gives the same 4 findings as before.
+
+### Tests
+
+All 77 tests pass. The tests that were already there still pass with the new creator registered, since they all build through `AppComposer`.
+
+| What has to keep working | Test |
+| --- | --- |
+| The new rule itself | EXT01, EXT02, and RULE11 for `MinimumAffectedVolume` |
+| The evaluator | EXT03: the original rules give the same outcomes, explanations and findings, in the same order |
+| The iterator and index | EXT04: same iterator order, same tree height, same lookup comparisons |
+| The menu orchestration | EXT04: run-all passes every step with the rule on |
+
+To make sure the EXT tests actually catch things, I planted one bug at a time in a copy of the code:
+
+| Planted bug | Caught by |
+| --- | --- |
+| Creator not registered | EXT01, EXT02, EXT03, EXT04 |
+| Falling short gives `InsufficientData` | EXT01 |
+| No threshold check in the creator | EXT01 |
+| Creator ignores the operator | EXT01, EXT02 |
+| Extension rule added first instead of last | EXT02 |
+| Adding the rule changes the rounding | EXT03 |
+| Run-all doesn't get the rule | EXT04 |
+| Reader drops the threshold | EXT02 |
+| Reader swaps the metric | EXT02 |
+| The setting gets ignored | EXT02, EXT04 |

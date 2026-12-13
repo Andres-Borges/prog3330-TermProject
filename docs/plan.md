@@ -53,7 +53,7 @@ What the assignment wants in the ZIP.
 | README | Repo root | Draft |
 | Design report | requirements.md, data-and-rules.md and architecture.md (use cases, architecture, UML, sequence diagram, SOLID, trade-offs, schema mapping) | In progress |
 | Verification report | Expected values are in [data-and-rules.md](data-and-rules.md#expected-results-on-the-sample) | To do |
-| Extension evidence | The change log in [Extension exercise](engineering.md#extension-exercise) | Planning |
+| Extension evidence | The change log in [Extension exercise](engineering.md#extension-exercise) | Done |
 | Contribution record | Template goes in [Contribution record](#contribution-record) below | To do |
 | Assistance statement | AI usage disclosure | Not started |
 

@@ -1,5 +1,6 @@
 ﻿//++ **Console App**
 // Created by Andres Borges on 2026-12-08
+// Edited by Aden Hirdes on 2026-12-12
 //
 // This class handles the menu loop, the header and the menu items.
 
@@ -79,9 +80,9 @@ public sealed class ConsoleApp
         _output = output;
         _settings = settings;
         _workspace = AppComposer.CreateWorkspace();
-        _datasets = AppComposer.CreateDatasetService(_workspace);
+        _datasets = AppComposer.CreateDatasetService(_workspace, _settings.ExtensionRuleFile);
         _reports = AppComposer.CreateReportService();
-        _runner = AppComposer.CreateUseCaseRunner();
+        _runner = AppComposer.CreateUseCaseRunner(_settings.ExtensionRuleFile);
         _experiment = AppComposer.CreateExperimentService();
     }
 
@@ -243,6 +244,9 @@ public sealed class ConsoleApp
     private void PrintHeader()
     {
         _output.WriteLine("=== Creator Content Analyzer | Option C ===");
+
+        if (_settings.ExtensionRuleFile is not null)
+            _output.WriteLine($"Extra rule file: {_settings.ExtensionRuleFile}");
 
         Session? session = _workspace.Active;
         if (session is null)

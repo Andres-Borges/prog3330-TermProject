@@ -36,7 +36,7 @@ public static class RuleTests
         new("RULE08", "an empty AND/OR is rejected by its constructor and by the loader", Rule08EmptyGroups),
         new("RULE09", "every supplied type has a creator, and bad names, IDs and severities are rejected", Rule09BuilderRejections),
         new("RULE10", "MinimumSample 2.5 and -1, NaN and infinity thresholds are rejected", Rule10BadThresholds),
-        new("RULE11", "the IRule contract holds for every leaf type, AND and OR", Rule11Contract),
+        .. Rule11Contract(),
         new("RULE12", "editing the list passed into a group doesn't change the group", Rule12TreesCantChange)
     ];
 
@@ -304,38 +304,44 @@ public static class RuleTests
         static LeafRuleSpec Sample(double threshold) => new(MinimumSampleRule.RuleType, MetricNames.CurrentCount, ">=", threshold);
     }
 
-    private static void Rule11Contract()
+    private static IEnumerable<TestCase> Rule11Contract()
     {
         foreach ((string name, Func<IRule> make, MetricContext holds) in ContractCases())
-        {
-            // Missing metrics never throw or pass, they're marked as InsufficientData
-            RuleResult missing = make().Evaluate(NoMetrics);
-            Check.Equal(Outcome.InsufficientData, missing.Outcome, $"{name} with no metrics");
-            Check.False(string.IsNullOrWhiteSpace(missing.Explanation), $"{name}'s explanation shouldn't be blank");
- 
-            RuleResult hit = make().Evaluate(holds);
-            Check.Equal(Outcome.Match, hit.Outcome, $"{name} when its condition holds");
-            Check.False(string.IsNullOrWhiteSpace(hit.Explanation), $"{name}'s explanation shouldn't be blank");
- 
-            // Same input gives the same answer
-            IRule rule = make();
-            RuleResult first = rule.Evaluate(holds);
-            RuleResult second = rule.Evaluate(holds);
-            Check.Equal(first.Outcome, second.Outcome, $"{name} evaluated twice");
-            Check.Equal(first.Explanation, second.Explanation, $"{name}'s explanation the second time");
- 
-            // A result has one child result per child in order
-            Check.True(rule.Children is not null, $"{name}'s Children shouldn't be null");
-            Check.Equal(rule.Children!.Count, first.Children.Count, $"{name}'s result children");
-            Check.Equal(rule.Children.Count, missing.Children.Count,
-                $"{name}'s result children with no metrics");
- 
-            Check.False(string.IsNullOrWhiteSpace(rule.Describe()), $"{name}'s Describe() shouldn't be blank");
-            Check.Throws<ArgumentNullException>(() => rule.Evaluate(null!), $"{name} with a null context");
- 
-            // Works anywhere an IRule is expected, like inside a group
-            Check.Equal(Outcome.Match, new AndRule(make()).Evaluate(holds).Outcome, $"{name} inside an AND");
-        }
+            yield return ContractTest(name, make, holds);
+    }
+
+    public static TestCase ContractTest(string name, Func<IRule> make, MetricContext holds) =>
+        new("RULE11", $"the IRule contract holds for {name}", () => CheckContract(name, make, holds));
+
+    private static void CheckContract(string name, Func<IRule> make, MetricContext holds)
+    {
+        // Missing metrics never throw or pass, they're marked as InsufficientData
+        RuleResult missing = make().Evaluate(NoMetrics);
+        Check.Equal(Outcome.InsufficientData, missing.Outcome, $"{name} with no metrics");
+        Check.False(string.IsNullOrWhiteSpace(missing.Explanation), $"{name}'s explanation shouldn't be blank");
+
+        RuleResult hit = make().Evaluate(holds);
+        Check.Equal(Outcome.Match, hit.Outcome, $"{name} when its condition holds");
+        Check.False(string.IsNullOrWhiteSpace(hit.Explanation), $"{name}'s explanation shouldn't be blank");
+
+        // Same input gives the same answer
+        IRule rule = make();
+        RuleResult first = rule.Evaluate(holds);
+        RuleResult second = rule.Evaluate(holds);
+        Check.Equal(first.Outcome, second.Outcome, $"{name} evaluated twice");
+        Check.Equal(first.Explanation, second.Explanation, $"{name}'s explanation the second time");
+
+        // A result has one child result per child in order
+        Check.True(rule.Children is not null, $"{name}'s Children shouldn't be null");
+        Check.Equal(rule.Children!.Count, first.Children.Count, $"{name}'s result children");
+        Check.Equal(rule.Children.Count, missing.Children.Count,
+            $"{name}'s result children with no metrics");
+
+        Check.False(string.IsNullOrWhiteSpace(rule.Describe()), $"{name}'s Describe() shouldn't be blank");
+        Check.Throws<ArgumentNullException>(() => rule.Evaluate(null!), $"{name} with a null context");
+
+        // Works anywhere an IRule is expected, like inside a group
+        Check.Equal(Outcome.Match, new AndRule(make()).Evaluate(holds).Outcome, $"{name} inside an AND");
     }
 
     private static void Rule12TreesCantChange()
@@ -359,7 +365,7 @@ public static class RuleTests
         Check.False(fromArray.Children is ICollection<IRule> { IsReadOnly: false }, "OR's Children shouldn't be changeable");
     }
 
-    private static MetricContext With(string metric, double? value) => MetricContext.FromValues("test/group", new Dictionary<string, double?> { [metric] = value });
+    public static MetricContext With(string metric, double? value) => MetricContext.FromValues("test/group", new Dictionary<string, double?> { [metric] = value });
 
     private static void CheckTable(Outcome[,] expected, Func<IRule, IRule, IRule> makeGroup,
         string type)

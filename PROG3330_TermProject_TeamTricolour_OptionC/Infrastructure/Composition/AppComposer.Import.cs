@@ -1,5 +1,6 @@
 ﻿//++ **App Composer: Import**
 // Created by Andres Borges on 2026-12-04
+// Edited by Aden Hirdes on 2026-12-12
 //
 // This class wires the import and validation workstream's concrete types.
 
@@ -21,7 +22,9 @@ public static partial class AppComposer
     /// </summary>
     /// <param name="workspace">The <see cref="Workspace"/> the service loads into.</param>
     /// <returns>The created <see cref="DatasetService"/>.</returns>
-    public static DatasetService CreateDatasetService(Workspace workspace)
+    public static DatasetService CreateDatasetService(Workspace workspace) => CreateDatasetService(workspace, extraRuleFile: null);
+
+    public static DatasetService CreateDatasetService(Workspace workspace, string? extraRuleFile)
     {
         ArgumentNullException.ThrowIfNull(workspace);
 
@@ -30,7 +33,9 @@ public static partial class AppComposer
             CreatePathResolver(),
             CreateRuleTreeBuilder(),
             new AnalysisService(),
-            workspace);
+            workspace,
+            CreateRuleSpecReader(),
+            extraRuleFile);
     }
 
     /// <summary>
@@ -44,6 +49,8 @@ public static partial class AppComposer
     /// </summary>
     /// <returns>A instance of <see cref="PathResolver"/>.</returns>
     public static IPathResolver CreatePathResolver() => new PathResolver();
+
+    public static IRuleSpecReader CreateRuleSpecReader() => new JsonRuleSpecReader();
 
     /// <summary>
     /// Creates the report writer.
@@ -64,7 +71,10 @@ public static partial class AppComposer
     /// Creates its own workspace as to not interfere with the active menu session.
     /// </remarks>
     /// <returns>A instance of <see cref="UseCaseRunner"/>.</returns>
-    public static UseCaseRunner CreateUseCaseRunner() => new(CreateWorkspace, CreateDatasetService, CreateReportService());
+    public static UseCaseRunner CreateUseCaseRunner() => CreateUseCaseRunner(extraRuleFile: null);
+
+    public static UseCaseRunner CreateUseCaseRunner(string? extraRuleFile)
+        => new(CreateWorkspace, workspace => CreateDatasetService(workspace, extraRuleFile), CreateReportService());
 
     #endregion
 }

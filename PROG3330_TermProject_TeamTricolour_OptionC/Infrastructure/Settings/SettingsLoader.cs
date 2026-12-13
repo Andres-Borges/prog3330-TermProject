@@ -1,5 +1,6 @@
 ﻿//++ **Settings Loader**
 // Created by Andres Borges on 2026-12-09
+// Edited by Aden Hirdes on 2026-12-12
 //
 // This class reads/loads the cca.settings.json file, and resolves every path in it.
 
@@ -84,6 +85,7 @@ public static class SettingsLoader
             EmptyFile = Pack(file.Demo?.Empty),
             AppendValidFile = Pack(file.Demo?.AppendValid),
             AppendDuplicateFile = Pack(file.Demo?.AppendDuplicate),
+            ExtensionRuleFile = Pack(file.Demo?.ExtensionRule),
             ReportFile = Output(file.Output?.ReportFile),
             ExperimentFile = Output(file.Output?.ExperimentFile),
             Experiment = new ExperimentSettings
@@ -157,6 +159,7 @@ public static class SettingsLoader
         public string? Empty { get; set; }
         public string? AppendValid { get; set; }
         public string? AppendDuplicate { get; set; }
+        public string? ExtensionRule { get; set; }
     }
 
     private sealed class ExperimentSection

@@ -1,5 +1,6 @@
 ﻿//++ **App Settings**
 // Created by Andres Borges on 2026-12-09
+// Edited by Aden Hirdes on 2026-12-12
 //
 // This class contains all the values from cca.settings.json resolved to an absolute path, so that no file names are hard-coded in the application code.
 
@@ -59,6 +60,8 @@ public sealed class AppSettings
     /// The append fixture with a duplicate ID.
     /// </summary>
     public string? AppendDuplicateFile { get; init; }
+
+    public string? ExtensionRuleFile { get; init; }
 
     /// <summary>
     /// The location where the demo writes the findings report.
