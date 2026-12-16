@@ -1,12 +1,19 @@
 # Verification Report
 
-**Project:** Term Group Project - `Option C`
-**Group:** Group 5
-**Course:** PROG3330 - Software Design Principles & Patterns
-**Professor:** Pedro Da Silva E Souza Miranda
-**Build verified:** `main` branch with the latest changes
-**Run on:** 2026-12-15, Windows 10.0.26300 x64, .NET 10.0.16, 8 logical processors, Debug build
-**Dataset pack:** Option C, version `2026.11.20-v1`
+| **Field** | **Details** |
+|---|---|
+| Project | Term Group Project - `Option C` |
+| Group | Group 5 |
+| Course | PROG3330 - Software Design Principles & Patterns |
+| Professor | Pedro Da Silva E Souza Miranda |
+| Build Verified | `main` branch with the latest changes |
+| Run On | 2026-12-15 |
+| Operating System | Windows 10.0.26300 x64 |
+| .NET Version | .NET 10.0.16 |
+| Logical Processors | 8 |
+| Build Configuration | Debug |
+| Dataset Pack | Option C |
+| Dataset Version | `2026.11.20-v1` |
 
 ## Summary
 
