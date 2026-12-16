@@ -1,10 +1,13 @@
 # Design Report
 
-**Project:** Term Group Project - `Option C`
-**Group:** Group 5
-**Course:** PROG3330 - Software Design Principles & Patterns
-**Professor:** Pedro Da Silva E Souza Miranda
-**Dataset pack:** Option C, version `2026.11.20-v1`
+| **Field** | **Details** |
+|---|---|
+| Project | Term Group Project - `Option C` |
+| Group | Group 5 |
+| Course | PROG3330 - Software Design Principles & Patterns |
+| Professor | Pedro Da Silva E Souza Miranda |
+| Dataset Pack | Option C |
+| Dataset Version | `2026.11.20-v1` |
 
 A C# console app (.NET 10) that:
 
