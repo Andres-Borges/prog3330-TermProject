@@ -41,30 +41,33 @@ Expected values are in [data-and-rules.md](data-and-rules.md#expected-results-on
 
 | ID | Checks |
 | --- | --- |
-| IT01 | Empty list: nothing comes out, count is 0 |
-| IT02 | A list with one record |
-| IT03 | The sample comes out in the same order as `iteratorOrder` in the answer file (all 151 IDs) |
-| IT04 | `timestamp_ties_and_out_of_order.json` comes out 26, 1, 51, 2, 52 (file order, not time order) |
-| IT05 | Two iterators over the same list each keep their own place |
-| IT06 | Once it hits the end, `MoveNext` keeps returning `false` |
-| IT07 | `Current` throws `InvalidOperationException` before the first `MoveNext` and after the end |
-| IT08 | Adding a record after an iterator is made: its next `MoveNext` throws `InvalidOperationException` |
-| IT09 | `Reset` throws `NotSupportedException`, anything after `Dispose` throws `ObjectDisposedException`, and a second `foreach` gives the same IDs |
+| ITER01 | Empty list: `MoveNext` returns `false` straight away |
+| ITER02 | A list with one record: it comes out once, then the iterator ends |
+| ITER03 | Several records come out in insertion order (list order, not AVL order) |
+| ITER04 | Going through twice gives the same records, and nothing gets used up |
+| ITER05 | Two iterators over the same list each keep their own place |
+| ITER06 | `Current` throws `InvalidOperationException` before the first `MoveNext` |
+| ITER07 | `Current` throws `InvalidOperationException` after the end |
+| ITER08 | Once it hits the end, `MoveNext` keeps returning `false` |
+| ITER09 | Adding a record after an iterator is made: its next `MoveNext` throws `InvalidOperationException` |
+| ITER10 | `Reset` throws `NotSupportedException` |
+| ITER11 | Anything after `Dispose` throws `ObjectDisposedException` |
 
 **AVL index.** The assignment wants: all four rotations, duplicates, IDs that are and aren't there, increasing and decreasing inserts, and valid heights, order and balance.
 
 | ID | Checks |
 | --- | --- |
-| AVL01 | LL rotation: insert 3, 2, 1. The root ends up as 2, after one LL rotation, and the tree is valid |
-| AVL02 | RR rotation: insert 1, 2, 3 |
-| AVL03 | LR rotation: insert 3, 1, 2 |
-| AVL04 | RL rotation: insert 1, 3, 2 |
+| AVL01 | LL rotation: insert 30, 20, 10. The root ends up as 20, the height is 2, and the tree is valid |
+| AVL02 | RR rotation: insert 10, 20, 30 |
+| AVL03 | LR rotation: insert 30, 10, 20 |
+| AVL04 | RL rotation: insert 10, 30, 20 |
 | AVL05 | Inserting a duplicate ID returns `false`, and the count and height don't change |
 | AVL06 | Looking up IDs that are there and IDs that aren't. A miss never returns a record |
 | AVL07 | Insert 1 to 1000 in order: `ValidateBalance` passes after every insert, and the final height is 10 |
 | AVL08 | Insert 1000 down to 1: same checks, height 10 |
-| AVL09 | All six scale files: valid trees, with the heights we expect (still to be written up in [Performance experiment](#performance-experiment-uc12)) |
-| AVL10 | The sample: height 8, and looking up 66, 15 and 9223372036854775806 takes 4, 8 and 7 comparisons |
+| AVL09 | An empty tree has height 0, finds nothing, and makes no comparisons |
+| AVL10 | A tree with one node has height 1 and is valid |
+| STORE01 | The record list and the AVL index stay consistent: same count, every listed record is the same object in the index, and a duplicate changes neither |
 
 AVL01-AVL04 use hand-picked keys because the scale files can't cover the rotations: increasing IDs only ever cause RR.
 
@@ -122,24 +125,18 @@ AVL01-AVL04 use hand-picked keys because the scale files can't cover the rotatio
 | IMP08 | `append_valid.json` after the sample: 152 records, the index has 152 and is valid, the findings don't change, and the new group is `InsufficientData` on all three roots |
 | IMP09 | `append_duplicate.json`: rejected as `duplicate id`, and the counts, index and findings don't change |
 | IMP10 | The other rejection reasons, using records built in code: negative metric, non-integer count, interactions exceed views, invalid watch time, invalid period, cohort/timestamp mismatch, timestamp at or after evaluation, unknown cohort, invalid tag fields |
+| IMP11 | Bad configurations abort the load: unknown type, metric or operator, bad thresholds, duplicate root ID, severity, empty AND, overlapping windows, rounding, a missing key, and a ranking without `id` last |
+| IMP12 | The sample loads through in-memory files, with no disk access |
 
-**Integration, extension, runner and experiment.** The assignment wants: a full load-to-report test, a repeatable reset, no duplicate findings on a rerun, the new rule working, test doubles, and the list and index staying consistent.
+**Integration and extension.** The assignment wants: a full load-to-report test, a repeatable reset, no duplicate findings on a rerun, the new rule working, test doubles, and the list and index staying consistent.
 
 | ID | Checks |
 | --- | --- |
-| INT01 | Load, analyze and report with `RecordingReportWriter`: the report has the dataset identity, config, formulas, every outcome, and the findings with their evidence IDs |
 | INT02 | The report gets written to a real temp path with spaces in it |
-| INT03 | Reset and reload twice: same finding IDs in the same order, still 4 |
-| INT04 | Rerun the analysis on the same session: no duplicates |
-| INT05 | Load, analyze and report with `InMemoryDatasetReader` and `RecordingReportWriter`, so no files at all |
-| INT06 | The list and index agree after a load and after an append |
-| INT07 | Run-all on a fresh workspace: every step passes, and another workspace's session doesn't get touched |
 | EXT01 | `MinimumAffectedVolume` through its creator: 5 is `Match`, 4 is `NoMatch`, and undefined is `InsufficientData`. Thresholds of 2.5 and -1 get rejected, and the tree builder knows the type |
 | EXT02 | `extension.json` with `extension_rule.json`: 4 roots, the last one is the new leaf with the file's metric, operator and threshold, and every group matches `extension_expected.json`. Each match makes a finding the same way the other roots do |
 | EXT03 | With the extension in, the original outcomes match `ruleOutcomes` with the same explanations, the original findings are the same field for field, and with the extension's findings taken out the order is still `orderedFindingIds` (both modes, both sorters) |
 | EXT04 | With the extension in, the iterator order is still `iteratorOrder`, the index has the same height and the same comparisons for the answer file's lookups, the list and index agree, and run-all passes every step and its report lists the new rule |
-| RUN01 | The runner checks itself: a mini suite with one pass, one fail and one skip reports 1/1/1, and keeps going after the failure |
-| PERF01 | A quick experiment check on the 100-size files, 1 run: it produces rows, and the sorted output matches the expected order |
 
 ### Contract Suites
 
