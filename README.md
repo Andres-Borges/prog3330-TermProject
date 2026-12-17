@@ -233,7 +233,7 @@ The original dataset files should not be modified because they are used to verif
 
 ### One-Million-Record Dataset
 
-The file `data_1000000_shuffled.json` is not included in the GitHub repository because it is approximately 381 MB, which exceeds GitHub's regular file size limit.
+The file `data_1000000_shuffled.json` is not included in the GitHub repository because it is approximately 381 MB, which exceeds GitHub's regular file size limit. Note that it is included in the submitted ZIP file. The steps below are for getting the file if cloning the repository directly.
 
 To run the million-record experiment:
 
