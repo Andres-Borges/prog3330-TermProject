@@ -51,22 +51,17 @@ dotnet --version
 
 ## Getting Started
 
-Clone the repository:
+Download and extract the submitted project ZIP file, or clone
+the GitHub repository.
 
-```powershell
-git clone https://github.com/Andres-Borges/prog3330-TermProject.git
-cd prog3330-TermProject
-```
-
-Alternatively, download and extract the project ZIP file.
-
-Navigate to the solution folder:
+Open a terminal in the project root and navigate to the
+solution folder:
 
 ```powershell
 cd PROG3330_TermProject_TeamTricolour_OptionC
 ```
 
-All build, run and test commands below should be executed from this folder unless otherwise stated.
+All commands below should be executed from this folde
 
 ### Build the Solution
 
