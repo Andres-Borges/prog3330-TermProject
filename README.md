@@ -445,6 +445,10 @@ This project was developed collaboratively by Team Tricolour.
 
 Each team member's individual implementation, testing and design decisions are documented in their contribution record.
 
+- [Andres Borges — Contribution Record](docs/andres-contribution.md)
+- [Aden Hirdes — Contribution Record](docs/aden-contribution.md)
+- [Jess Nguyen — Contribution Record](docs/jess-contribution.md)
+
 ## Acknowledgements
 
 The datasets and project requirements were provided as part of the PROG3330 Software Design Principles & Patterns course at Conestoga College.
